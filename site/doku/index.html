@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Companion einrichten, verbinden und den ersten Sprachauftrag senden.">
+  <meta name="theme-color" content="#111214">
+  <title>Schnellstart · AI Companion</title>
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="top wrap">
+    <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="34" height="34"> AI Companion</a>
+    <nav aria-label="Hauptnavigation"><a href="./" aria-current="page">Doku</a><a href="../download/">Download</a></nav>
+  </header>
+  <main id="main" class="wrap docs-layout">
+    <aside><nav aria-label="Inhaltsverzeichnis"><a href="#einrichtung">Einrichten</a><a href="#sprechen">Sprachauftrag senden</a><a href="#bluetooth">Bluetooth koppeln</a><a href="#stand">Unterstützung</a></nav></aside>
+    <article class="docs">
+      <h1>Schnellstart</h1>
+      <p class="intro">Du brauchst einen Companion mit aktueller Firmware, einen Windows-Rechner und für den Sprachtest einen angemeldeten Codex-Desktop-Client.</p>
+      <section id="einrichtung">
+        <h2>Einrichten</h2>
+        <ol>
+          <li>Lade die <a href="../download/">portable Windows-App</a> herunter und starte die EXE.</li>
+          <li>Verbinde den Companion per USB-Datenkabel. Wähle bei Bedarf unter <strong>Sprache &amp; Verbindung</strong> den Modus <strong>Nur USB</strong>.</li>
+          <li>Öffne unter <strong>Sprache &amp; Verbindung</strong> den Sprachbereich und lade das Modell <strong>large-v3</strong> herunter, falls es fehlt. Der einmalige Download ist 3,1 GB groß. Sprachaufnahmen werden auf deinem Rechner transkribiert.</li>
+        </ol>
+      </section>
+      <section id="sprechen">
+        <h2>Sprachauftrag senden</h2>
+        <ol>
+          <li>Schreibe im gewünschten Codex-Desktop-Chat eine Nachricht. Bei mehreren erreichbaren Chats kannst du in der Companion-App ein festes Ziel auswählen.</li>
+          <li>Warte, bis die App den Zielchat als verbunden anzeigt.</li>
+          <li>Halte die mittlere Taste, sprich deinen Auftrag und lass los. Öffne anschließend den bestehenden Chat, um die Nachricht und die Antwort zu sehen.</li>
+        </ol>
+      </section>
+      <section id="bluetooth">
+        <h2>Bluetooth koppeln</h2>
+        <p>Trenne für den Kopplungstest das USB-Datenkabel. Halte die mittlere Taste etwa drei Sekunden. Wähle <strong>AI Companion Pair</strong> in den Bluetooth-Einstellungen und gib bei Nachfrage den PIN vom Gerät ein.</p>
+        <p>Starte die Companion-App und wähle <strong>Automatisch</strong> oder <strong>Nur Bluetooth</strong>. Die Anzeige <strong>Verbunden</strong> in der App bestätigt den Datenkanal. Wenn die Kopplung nicht klappt, nutze USB.</p>
+      </section>
+      <section id="stand">
+        <h2>Unterstützung der Vorschau</h2>
+        <dl class="facts">
+          <div><dt>Codex Desktop · Windows</dt><dd>Sprachauftrag im bestehenden Chat über USB getestet.</dd></div>
+          <div><dt>Bluetooth</dt><dd>Kopplungsmodus vorhanden. Die vollständige Erstkopplung und Wiederverbindung sind noch in Prüfung.</dd></div>
+          <div><dt>Kiro und Claude Code</dt><dd>Experimentelle Anbindungen. Die automatische Zustellung in native Chats ist noch in Arbeit.</dd></div>
+          <div><dt>macOS</dt><dd>Eine öffentliche Vorschau steht noch aus.</dd></div>
+        </dl>
+      </section>
+    </article>
+  </main>
+  <footer class="footer wrap"><span>AI Companion</span><a href="https://github.com/Tobias-Oberpaul/aic-website">GitHub</a></footer>
+</body>
+</html>

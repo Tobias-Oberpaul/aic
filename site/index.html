@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Companion ist ein kleines Gerät für deine Coding-Agenten. Sprich einen Folgeauftrag ein und setze deinen Chat am Rechner fort.">
+  <meta name="theme-color" content="#111214">
+  <title>AI Companion</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/demo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="top wrap">
+    <a class="brand" href="./" aria-current="page"><img src="assets/icon.png" alt="" width="34" height="34"> AI Companion</a>
+    <nav aria-label="Hauptnavigation"><a href="doku/">Doku</a><a href="download/">Download</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Windows-Vorschau verfügbar</p>
+        <h1 id="headline">Dein Agent.<br><em>Auf Knopfdruck.</em></h1>
+        <p class="intro">Halte die Taste am Companion und sprich deinen nächsten Auftrag. Die Desktop-App transkribiert ihn lokal und sendet ihn an deinen vorhandenen Chat.</p>
+        <div class="actions"><a class="button primary" href="download/">App herunterladen</a><a class="button quiet" href="doku/">Schnellstart lesen</a></div>
+      </div>
+      <figure class="demo">
+        <div class="device-scene">
+          <div class="device" data-mode="idle" role="img" aria-label="Companion mit leuchtenden Augen">
+            <div class="device-keys" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="device-shell" aria-hidden="true">
+              <div class="device-screen">
+                <div class="eyes"><i></i><i></i></div><i class="mouth"></i>
+                <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="demo-caption">
+          <span>Geräteansicht</span>
+          <div class="demo-buttons" role="group" aria-label="Gerätezustand">
+            <button type="button" aria-pressed="true" data-demo="idle">Bereit</button>
+            <button type="button" aria-pressed="false" data-demo="listen">Zuhören</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="flow wrap" aria-labelledby="flow-title">
+      <h2 id="flow-title">Vom Gerät in deinen Chat</h2>
+      <ol class="flow-grid">
+        <li><h3>Verbinden</h3><p>Starte die portable App und verbinde den Companion für den ersten Test per USB.</p></li>
+        <li><h3>Sprechen</h3><p>Halte die mittlere Taste, sprich deinen Auftrag und lass los. Whisper erstellt das Transkript auf deinem Rechner.</p></li>
+        <li><h3>Weiterarbeiten</h3><p>Der Auftrag landet im ausgewählten Codex-Desktop-Chat. Dort findest du anschließend auch die Antwort.</p></li>
+      </ol>
+    </section>
+    <section class="release-strip wrap">
+      <div><h2>Erste Vorschau</h2><p>Der Sprachablauf ist mit Codex Desktop unter Windows über USB getestet.</p></div>
+      <a class="button quiet" href="doku/#stand">Unterstützte Verbindungen</a>
+    </section>
+  </main>
+  <footer class="footer wrap"><span>AI Companion</span><a href="https://github.com/Tobias-Oberpaul/aic-website">GitHub</a></footer>
+</body>
+</html>
