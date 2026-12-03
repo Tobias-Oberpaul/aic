@@ -66,6 +66,8 @@ button.button:disabled { opacity: .55; cursor: default; }
 .device-scene canvas:active { cursor: grabbing; }
 .device-scene canvas:focus-visible { outline-offset: -4px; }
 .demo-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem; color: var(--muted); font-size: .875rem; }
+.case-toolbar:not([hidden]), #case-tools { display: flex; flex-wrap: wrap; gap: .25rem; }
+.case-toolbar button[aria-pressed="true"] { background: var(--panel); }
 .flow { padding-block: 1.5rem 2.5rem; }
 .flow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; list-style: none; padding: 0; margin: 1.25rem 0 0; }
 .flow-grid li { border-top: 1px solid var(--line); padding-top: .9rem; }
