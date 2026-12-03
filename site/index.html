@@ -6,8 +6,8 @@
   <meta name="description" content="AI Companion ist ein kleines Gerät für deine Coding-Agenten. Sprich einen Folgeauftrag ein und setze deinen Chat am Rechner fort.">
   <title>AI Companion</title>
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="assets/site.css">
-  <script type="module" src="assets/preview.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script type="module" src="assets/preview.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt</a>
@@ -32,15 +32,8 @@
           <noscript>Aktiviere JavaScript für die 3D-Vorschau.</noscript>
         </div>
         <figcaption class="demo-caption">
-          <span>Gehäuse · Zum Drehen ziehen</span>
-          <div class="demo-controls">
-            <label><span class="sr-only">Blickwinkel</span>
-              <select id="case-angle" disabled><option value="iso">Perspektive</option><option value="front">Vorne</option><option value="side">Seite</option><option value="back">Hinten</option></select>
-            </label>
-            <label><span class="sr-only">Gerätezustand</span>
-              <select id="case-expression" disabled><option value="idle">Bereit</option><option value="listen">Zuhören</option></select>
-            </label>
-          </div>
+          <span id="case-instructions">Display antippen, halten oder wischen. Daneben ziehen zum Drehen.</span>
+          <button type="button" class="button quiet" id="case-reset" disabled>Vorderansicht</button>
         </figcaption>
       </figure>
     </section>
