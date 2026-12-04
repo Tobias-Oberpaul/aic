@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  release:
+    types: [published, released]
 
 permissions:
   contents: read
@@ -22,6 +24,34 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+      - name: Apply the latest stable firmware preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          if ! tag=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name 2>"$work/error"); then
+            if grep -Fq 'HTTP 404' "$work/error"; then
+              echo 'No stable firmware release yet; use the preview stored in main.'
+              exit 0
+            fi
+            cat "$work/error" >&2
+            exit 1
+          fi
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$tag" --pattern firmware-preview.tar.gz --dir "$work"
+          mkdir "$work/assets"
+          tar -xzf "$work/firmware-preview.tar.gz" -C "$work/assets" \
+            preview-build.json preview.js dotface.wasm case-pose.json
+          node -e '
+            const fs = require("node:fs");
+            const [file, version] = process.argv.slice(1);
+            const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+            if (manifest.channel !== "stable" || manifest.firmwareVersion !== version)
+              throw new Error("Firmware preview does not match the stable release");
+          ' "$work/assets/preview-build.json" "${tag#v}"
+          cp "$work/assets/"{preview-build.json,preview.js,dotface.wasm,case-pose.json} site/assets/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
