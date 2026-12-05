@@ -1,5 +1,6 @@
-# Download
+# App einrichten
 
-Die [Download-Seite](index.html) verlinkt auf das veröffentlichte Windows-Paket
-und zeigt den Stand für macOS. Version, Dateigröße und Links bei einem neuen
-App-Release aktualisieren.
+Die [Einrichtungsseite](index.html) enthält die Terminalbefehle für
+`aic-app` und verweist auf den Schnellstart. [copy-setup.js](../assets/copy-setup.js)
+kopiert die sichtbaren Befehle in die Zwischenablage. [setup.css](../assets/setup.css)
+gestaltet den Terminalblock.

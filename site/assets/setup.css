@@ -1,0 +1,23 @@
+.setup-terminal {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--surface);
+}
+.setup-terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .5rem .85rem;
+  border-bottom: 1px solid var(--line);
+}
+.setup-terminal-bar [hidden] { display: none; }
+.setup-terminal pre {
+  margin: 0;
+  padding: .9rem;
+  overflow: auto;
+  line-height: 1.65;
+}
+.setup-copy-status { margin-top: .5rem; min-height: 1.5em; }
+.setup-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
