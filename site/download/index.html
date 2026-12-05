@@ -7,8 +7,8 @@
   <title>Setup · AI Companion</title>
   <link rel="icon" href="../assets/icon.png">
   <link rel="stylesheet" href="../assets/site.css?v=5">
-  <link rel="stylesheet" href="../assets/setup.css">
-  <script type="module" src="../assets/copy-setup.js?v=2"></script>
+  <link rel="stylesheet" href="../assets/setup.css?v=2">
+  <script type="module" src="../assets/copy-setup.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,14 +25,23 @@
     <section class="setup-terminal" aria-label="Terminal commands">
       <div class="setup-terminal-bar">
         <span>Terminal</span>
-        <button class="button quiet" type="button" id="copy-setup" hidden>Copy commands</button>
+        <button class="button quiet" type="button" id="copy-setup" hidden>
+          <span class="copy-label">Copy commands</span>
+          <span class="copy-confirmation">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 12 4 4L19 6"></path>
+            </svg>
+            Copied
+          </span>
+        </button>
       </div>
       <pre tabindex="0"><code id="setup-commands">git clone https://github.com/Tobias-Oberpaul/aic-app.git
 cd aic-app
 npm run app:setup
 npm run app:launch</code></pre>
     </section>
-    <p class="setup-copy-status" id="copy-status" role="status"></p>
+    <p class="setup-copy-status sr-only" id="copy-status" role="status"></p>
     <section class="download-help">
       <h2>Prerequisites</h2>
       <p>You need Git and Node.js 24 LTS. On macOS, building Whisper also requires CMake and the Xcode Command Line Tools.</p>

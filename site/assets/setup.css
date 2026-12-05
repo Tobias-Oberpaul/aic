@@ -12,12 +12,16 @@
   padding: .5rem .85rem;
   border-bottom: 1px solid var(--line);
 }
-.setup-terminal-bar [hidden] { display: none; }
+#copy-setup { display: inline-grid; place-items: center; }
+#copy-setup > span { grid-area: 1 / 1; }
+.copy-confirmation { display: inline-flex; align-items: center; gap: .4rem; visibility: hidden; }
+#copy-setup[data-copied] .copy-label { visibility: hidden; }
+#copy-setup[data-copied] .copy-confirmation { visibility: visible; }
 .setup-terminal pre {
   margin: 0;
   padding: .9rem;
   overflow: auto;
   line-height: 1.65;
 }
-.setup-copy-status { margin-top: .5rem; min-height: 1.5em; }
+.setup-copy-status:not(.sr-only) { margin-top: .5rem; }
 .setup-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
