@@ -1,66 +1,66 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI Companion einrichten, verbinden und den ersten Sprachauftrag senden.">
-  <title>Schnellstart · AI Companion</title>
+  <meta name="description" content="Set up AI Companion, connect it to your computer and send your first voice prompt.">
+  <title>Quickstart · AI Companion</title>
   <link rel="icon" href="../assets/icon.png">
   <link rel="stylesheet" href="../assets/site.css?v=5">
   <script type="module" src="../assets/toc.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Zum Inhalt</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="top-inner wrap">
       <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="28" height="28"> AI Companion</a>
-      <nav aria-label="Hauptnavigation"><a href="../">Übersicht</a><a href="./" aria-current="page">Dokumentation</a><a href="../download/">Einrichten</a></nav>
-      <a class="source-link" href="https://github.com/Tobias-Oberpaul/aic-app">App auf GitHub</a>
+      <nav aria-label="Main navigation"><a href="../">Overview</a><a href="./" aria-current="page">Documentation</a><a href="../download/">Setup</a></nav>
+      <a class="source-link" href="https://github.com/Tobias-Oberpaul/aic-app">App on GitHub</a>
     </div>
   </header>
   <main id="main" class="docs-layout">
-    <nav class="docs-toc" aria-label="Inhaltsverzeichnis">
-      <a href="#einrichtung" aria-label="Einrichten"><span class="docs-toc-marker" aria-hidden="true"></span><span class="docs-toc-label">Einrichten</span></a>
-      <a href="#sprechen" aria-label="Sprachauftrag senden"><span class="docs-toc-marker" aria-hidden="true"></span><span class="docs-toc-label">Sprachauftrag senden</span></a>
-      <a href="#bluetooth" aria-label="Bluetooth koppeln"><span class="docs-toc-marker" aria-hidden="true"></span><span class="docs-toc-label">Bluetooth koppeln</span></a>
-      <a href="#stand" aria-label="Unterstützung"><span class="docs-toc-marker" aria-hidden="true"></span><span class="docs-toc-label">Unterstützung</span></a>
+    <nav class="docs-toc" aria-label="Table of contents">
+      <a href="#einrichtung" aria-label="Set up"><span class="docs-toc-marker" aria-hidden="true"></span><span class="docs-toc-label">Set up</span></a>
+      <a href="#sprechen" aria-label="Send a voice prompt"><span class="docs-toc-marker" aria-hidden="true"></span><span class="docs-toc-label">Send a voice prompt</span></a>
+      <a href="#bluetooth" aria-label="Pair over Bluetooth"><span class="docs-toc-marker" aria-hidden="true"></span><span class="docs-toc-label">Pair over Bluetooth</span></a>
+      <a href="#stand" aria-label="Compatibility"><span class="docs-toc-marker" aria-hidden="true"></span><span class="docs-toc-label">Compatibility</span></a>
     </nav>
     <article class="docs">
-      <h1>Schnellstart</h1>
-      <p class="intro">Du brauchst einen Companion, Windows oder macOS mit Node.js 24 LTS und für den Sprachtest einen angemeldeten Codex-Desktop-Client.</p>
+      <h1>Quickstart</h1>
+      <p class="intro">You need a Companion and a Windows or macOS computer with Node.js 24 LTS. To try voice prompts, sign in to Codex Desktop.</p>
       <section id="einrichtung">
-        <h2>Einrichten</h2>
+        <h2>Set up</h2>
         <ol>
-          <li>Kopiere unter <a href="../download/">Einrichten</a> die Terminalbefehle zum Klonen und Starten der App. Unter macOS benötigt der Whisper-Build CMake und die Xcode Command Line Tools. Öffne danach bei Bedarf den Starter <strong>AI Companion App</strong>.</li>
-          <li>Verbinde den Companion per USB-Datenkabel. Wähle bei Bedarf unter <strong>Einstellungen → Verbindung</strong> den Modus <strong>Nur USB</strong>.</li>
-          <li>Öffne <strong>Agents → Sprachbefehle</strong> und lade das Modell <strong>large-v3</strong> herunter, falls es fehlt. Der einmalige Download ist 3,1 GB groß. Sprachaufnahmen werden auf deinem Rechner transkribiert. In früheren App-Versionen findest du beide Optionen unter <strong>Sprache &amp; Verbindung</strong>.</li>
+          <li>Copy the commands from <a href="../download/">Setup</a> to clone and launch the app. On macOS, building Whisper requires CMake and the Xcode Command Line Tools. Once setup is complete, you can also use the <strong>AI Companion App</strong> shortcut.</li>
+          <li>Connect your Companion with a USB data cable. If needed, choose <strong>USB only</strong> under <strong>Settings → Connection</strong>.</li>
+          <li>Open <strong>Agents → Voice commands</strong> and download the <strong>large-v3</strong> model if needed. The one-time download is 3.1 GB. Transcription runs on your computer. Earlier app versions put these controls under <strong>Voice &amp; Connection</strong>.</li>
         </ol>
       </section>
       <section id="sprechen">
-        <h2>Sprachauftrag senden</h2>
+        <h2>Send a voice prompt</h2>
         <ol>
-          <li>Schreibe im gewünschten Codex-Desktop-Chat eine Nachricht. Bei mehreren erreichbaren Chats kannst du in der Companion-App ein festes Ziel auswählen.</li>
-          <li>Warte, bis die App den Zielchat als verbunden anzeigt.</li>
-          <li>Halte die mittlere Taste, sprich deinen Auftrag und lass los. Öffne anschließend den bestehenden Chat, um die Nachricht und die Antwort zu sehen.</li>
+          <li>Send a message in the Codex Desktop chat you want to use. If multiple chats are available, you can choose one as your voice target in the Companion app.</li>
+          <li>Wait until the app shows that the chat is connected.</li>
+          <li>Hold the middle button, speak your request and release the button. Open the same chat to see your message and the reply.</li>
         </ol>
       </section>
       <section id="bluetooth">
-        <h2>Bluetooth koppeln</h2>
-        <p>Trenne für den Kopplungstest das USB-Datenkabel. Halte die mittlere Taste etwa drei Sekunden. Wähle <strong>AI Companion Pair</strong> in den Bluetooth-Einstellungen und gib bei Nachfrage den PIN vom Gerät ein.</p>
-        <p>Starte die Companion-App und wähle <strong>Automatisch</strong> oder <strong>Nur Bluetooth</strong>. Die Anzeige <strong>Verbunden</strong> in der App bestätigt den Datenkanal. Wenn die Kopplung nicht klappt, nutze USB.</p>
+        <h2>Pair over Bluetooth</h2>
+        <p>Unplug the USB data cable before pairing. Hold the middle button for about three seconds. Select <strong>AI Companion Pair</strong> in your computer's Bluetooth settings and enter the PIN from the Companion display if prompted.</p>
+        <p>Open the Companion app and choose <strong>Bluetooth, else USB</strong> or <strong>Bluetooth only</strong>. When the app shows <strong>Connected</strong>, it can communicate with the device. If pairing fails, connect over USB.</p>
       </section>
       <section id="stand">
-        <h2>Unterstützung der Vorschau</h2>
+        <h2>Preview compatibility</h2>
         <dl class="facts">
-          <div><dt>Codex Desktop · Windows</dt><dd>Sprachauftrag im bestehenden Chat über USB getestet.</dd></div>
-          <div><dt>Live-Arbeitsanzeige</dt><dd>Die Anzeige am Gerät ist in Entwicklung. Auf der Startseite kannst du den Zustand „Arbeitet“ simulieren.</dd></div>
-          <div><dt>Bluetooth</dt><dd>Kopplungsmodus vorhanden. Die vollständige Erstkopplung und Wiederverbindung sind noch in Prüfung.</dd></div>
-          <div><dt>Kiro und Claude Code</dt><dd>Experimentelle Anbindungen. Die automatische Zustellung in native Chats ist noch in Arbeit.</dd></div>
-          <div><dt>macOS</dt><dd>Der vollständige Sprachablauf am Gerät steht zur Abnahme aus.</dd></div>
+          <div><dt>Codex Desktop · Windows</dt><dd>Sending voice prompts to an existing chat over USB has been tested.</dd></div>
+          <div><dt>Live activity indicator</dt><dd>The on-device indicator is in development. Try the Working state on the home page.</dd></div>
+          <div><dt>Bluetooth</dt><dd>Pairing mode is available. End-to-end pairing and reconnection are still being tested.</dd></div>
+          <div><dt>Kiro and Claude Code</dt><dd>Experimental integrations. Automatic delivery to native chats is in development.</dd></div>
+          <div><dt>macOS</dt><dd>The end-to-end voice workflow still needs testing with a physical device.</dd></div>
         </dl>
       </section>
     </article>
   </main>
-  <footer class="footer wrap"><span>AI Companion</span><a href="https://github.com/Tobias-Oberpaul/aic-app">App auf GitHub</a></footer>
+  <footer class="footer wrap"><span>AI Companion</span><a href="https://github.com/Tobias-Oberpaul/aic-app">App on GitHub</a></footer>
 </body>
 </html>

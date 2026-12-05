@@ -1,7 +1,5 @@
-# Doku
+# Documentation
 
-Die [Schnellstart-Seite](index.html) beschreibt USB, Sprachaufträge, Bluetooth
-und den Stand der Agenten- und Plattform-Unterstützung.
-Das Inhaltsverzeichnis übernimmt die MDK-Markierungen und bleibt auf breiten
-Bildschirmen am linken Fensterrand. Im schmalen Layout wird es zur horizontalen
-Leiste. Die [Steuerung](../assets/toc.js) verfolgt die Leseposition.
+The [quickstart](index.html) covers USB setup, voice prompts, Bluetooth pairing and platform compatibility.
+
+The contents list uses MDK markers and stays on the left on wide screens. On narrow screens it becomes a horizontal bar. [toc.js](../assets/toc.js) tracks the reading position.

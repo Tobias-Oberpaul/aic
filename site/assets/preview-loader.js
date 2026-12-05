@@ -8,11 +8,11 @@ async function loadPreview() {
   if (!/^\d+\.\d+\.\d+$/.test(firmwareVersion) || !/^[a-f0-9]{20}$/.test(revision) ||
       !['preview', 'stable'].includes(channel)) throw new Error('Invalid preview version');
   await import(new URL(`./preview.js?v=${revision}`, import.meta.url));
-  label.textContent = `Firmware ${firmwareVersion}${channel === 'preview' ? ' · Entwicklungsvorschau' : ''}`;
+  label.textContent = `Firmware ${firmwareVersion}${channel === 'preview' ? ' · Development preview' : ''}`;
   label.hidden = false;
 }
 
 loadPreview().catch((error) => {
   console.warn('Firmware preview failed to load', error);
-  status.textContent = 'Die Firmware-Vorschau konnte nicht geladen werden.';
+  status.textContent = 'The firmware preview could not be loaded.';
 });

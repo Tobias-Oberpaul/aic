@@ -1,9 +1,5 @@
-# App einrichten
+# App setup
 
-Die [Einrichtungsseite](index.html) enthält die Terminalbefehle für
-`aic-app` und verweist auf den Schnellstart. [copy-setup.js](../assets/copy-setup.js)
-kopiert die sichtbaren Befehle in die Zwischenablage. [setup.css](../assets/setup.css)
-gestaltet den Terminalblock.
+The [setup page](index.html) provides terminal commands for `aic-app` and links to the quickstart. [copy-setup.js](../assets/copy-setup.js) copies the displayed commands. [setup.css](../assets/setup.css) styles the terminal block.
 
-`npm run app:setup` richtet die App ein. `npm run app:launch` öffnet sie.
-Der Kopierbutton übernimmt beide Befehle zusammen mit `git clone` und `cd`.
+`npm run app:setup` sets up the app. `npm run app:launch` opens it. The Copy commands button also includes `git clone` and `cd`.

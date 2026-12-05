@@ -1,8 +1,9 @@
 # AI Companion Website
 
-Die Produktwebsite, öffentliche Doku und Downloads für AI Companion.
+The product website, public documentation and firmware releases for AI Companion.
 
-- [Website-Quellcode](site/README.md)
-- [App-Releases](https://github.com/Tobias-Oberpaul/aic-website/releases)
+- [Website source](site/README.md)
+- [Desktop app](https://github.com/Tobias-Oberpaul/aic-app)
+- [Firmware releases](https://github.com/Tobias-Oberpaul/aic-website/releases)
 
-GitHub Actions veröffentlicht `site/` bei Änderungen auf `main` über GitHub Pages.
+GitHub Actions publishes `site/` to GitHub Pages when `main` changes.

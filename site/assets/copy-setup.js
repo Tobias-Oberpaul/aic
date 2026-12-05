@@ -6,7 +6,7 @@ button.hidden = false;
 button.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(commands.textContent.trim());
-    status.textContent = 'Befehle kopiert.';
+    status.textContent = 'Commands copied.';
   } catch {
     const selection = window.getSelection();
     if (selection) {
@@ -15,6 +15,6 @@ button.addEventListener('click', async () => {
       selection.removeAllRanges();
       selection.addRange(range);
     }
-    status.textContent = 'Kopiere die Befehle mit Strg+C oder ⌘C.';
+    status.textContent = 'Press Ctrl+C or ⌘C to copy the commands.';
   }
 });

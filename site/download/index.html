@@ -1,31 +1,31 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI Companion unter Windows und macOS von GitHub klonen und lokal einrichten.">
-  <title>Einrichten · AI Companion</title>
+  <meta name="description" content="Clone AI Companion from GitHub and set it up on Windows or macOS.">
+  <title>Setup · AI Companion</title>
   <link rel="icon" href="../assets/icon.png">
   <link rel="stylesheet" href="../assets/site.css?v=5">
   <link rel="stylesheet" href="../assets/setup.css">
-  <script type="module" src="../assets/copy-setup.js"></script>
+  <script type="module" src="../assets/copy-setup.js?v=2"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Zum Inhalt</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="top-inner wrap">
       <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="28" height="28"> AI Companion</a>
-      <nav aria-label="Hauptnavigation"><a href="../">Übersicht</a><a href="../doku/">Dokumentation</a><a href="./" aria-current="page">Einrichten</a></nav>
-      <a class="source-link" href="https://github.com/Tobias-Oberpaul/aic-app">App auf GitHub</a>
+      <nav aria-label="Main navigation"><a href="../">Overview</a><a href="../doku/">Documentation</a><a href="./" aria-current="page">Setup</a></nav>
+      <a class="source-link" href="https://github.com/Tobias-Oberpaul/aic-app">App on GitHub</a>
     </div>
   </header>
   <main id="main" class="wrap downloads">
-    <h1>AI Companion einrichten</h1>
-    <p class="intro">Öffne die Eingabeaufforderung unter Windows oder Terminal auf dem Mac im Ordner, in dem das Projekt liegen soll. Führe diese Befehle der Reihe nach aus.</p>
-    <section class="setup-terminal" aria-label="Terminalbefehle">
+    <h1>Set up AI Companion</h1>
+    <p class="intro">Open Command Prompt on Windows or Terminal on macOS in the folder where you want to keep the project. Run these commands in order.</p>
+    <section class="setup-terminal" aria-label="Terminal commands">
       <div class="setup-terminal-bar">
         <span>Terminal</span>
-        <button class="button quiet" type="button" id="copy-setup" hidden>Befehle kopieren</button>
+        <button class="button quiet" type="button" id="copy-setup" hidden>Copy commands</button>
       </div>
       <pre tabindex="0"><code id="setup-commands">git clone https://github.com/Tobias-Oberpaul/aic-app.git
 cd aic-app
@@ -34,15 +34,15 @@ npm run app:launch</code></pre>
     </section>
     <p class="setup-copy-status" id="copy-status" role="status"></p>
     <section class="download-help">
-      <h2>Voraussetzungen</h2>
-      <p>Git und Node.js 24 LTS. Für den Whisper-Build auf macOS brauchst du zusätzlich CMake und die Xcode Command Line Tools.</p>
-      <p>Nach dem Setup öffnest du <strong>AI Companion App</strong> per Desktop-Icon unter Windows oder aus <strong>Programme</strong> auf dem Mac. Autostart kannst du in der App einschalten.</p>
+      <h2>Prerequisites</h2>
+      <p>You need Git and Node.js 24 LTS. On macOS, building Whisper also requires CMake and the Xcode Command Line Tools.</p>
+      <p>After setup, open <strong>AI Companion App</strong> from the desktop shortcut on Windows or <strong>Applications</strong> on macOS. You can enable launch at login in the app.</p>
       <div class="setup-links">
-        <a href="https://github.com/Tobias-Oberpaul/aic-app">App-Repo auf GitHub</a>
-        <a href="../doku/">Zum Schnellstart</a>
+        <a href="https://github.com/Tobias-Oberpaul/aic-app">App repository on GitHub</a>
+        <a href="../doku/">Read the quickstart</a>
       </div>
     </section>
   </main>
-  <footer class="footer wrap"><span>AI Companion</span><a href="https://github.com/Tobias-Oberpaul/aic-app">App auf GitHub</a></footer>
+  <footer class="footer wrap"><span>AI Companion</span><a href="https://github.com/Tobias-Oberpaul/aic-app">App on GitHub</a></footer>
 </body>
 </html>
