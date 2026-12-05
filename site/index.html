@@ -6,7 +6,7 @@
   <meta name="description" content="AI Companion verbindet dich mit deinem Coding-Agenten. Lass dich benachrichtigen, wenn Codex fertig ist, und sprich den nächsten Auftrag für denselben Chat ein.">
   <title>AI Companion</title>
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="assets/site.css?v=5">
+  <link rel="stylesheet" href="assets/site.css?v=6">
   <script type="module" src="assets/preview-loader.js"></script>
 </head>
 <body>
@@ -37,11 +37,13 @@
           <noscript>Aktiviere JavaScript für die 3D-Vorschau.</noscript>
         </div>
         <figcaption class="demo-caption">
-          <span id="case-instructions">Display antippen, halten oder wischen. Daneben ziehen zum Drehen.</span>
+          <span id="case-instructions">Agentenzustand ausprobieren oder das Display antippen, halten und wischen. Neben dem Display ziehen zum Drehen.</span>
           <small id="case-version" hidden></small>
-          <div class="case-toolbar" hidden>
-            <div id="case-tools" role="group" aria-label="3D-Ansicht"></div>
-            <button type="button" id="case-posed" class="button quiet" aria-pressed="true">Aufgestellt</button>
+          <div id="case-states" role="group" aria-label="Agentenzustand simulieren" hidden>
+            <button type="button" class="button quiet" data-state="idle" aria-pressed="true">Bereit</button>
+            <button type="button" class="button quiet" data-state="listening" aria-pressed="false">Hört zu</button>
+            <button type="button" class="button quiet" data-state="working" aria-pressed="false">Arbeitet</button>
+            <button type="button" class="button quiet" data-state="done" aria-pressed="false">Fertig</button>
           </div>
         </figcaption>
       </figure>

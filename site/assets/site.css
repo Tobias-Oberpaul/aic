@@ -73,8 +73,8 @@ button.button:disabled { opacity: .55; cursor: default; }
 .device-scene canvas:focus-visible { outline-offset: -4px; }
 .demo-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; padding: 0 clamp(1rem, 3vw, 2rem) 1.25rem; color: var(--muted); font-size: .875rem; }
 #case-instructions { flex-basis: 100%; }
-.case-toolbar:not([hidden]), #case-tools { display: flex; flex-wrap: wrap; gap: .25rem; }
-.case-toolbar button[aria-pressed="true"] { background: var(--panel); }
+#case-states:not([hidden]) { display: flex; flex-wrap: wrap; gap: .25rem; }
+#case-states button[aria-pressed="true"] { background: var(--panel); }
 .flow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 43rem; list-style: none; padding: 1.2rem 0 0; border-top: 1px solid var(--line); margin: 2.25rem 0 0; }
 .flow-grid p { margin-top: .45rem; font-size: .875rem; }
 .release-strip { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem; border: 1px solid var(--line); border-radius: .5rem; margin-block: 2.5rem; }
