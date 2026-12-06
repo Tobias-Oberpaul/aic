@@ -1,6 +1,6 @@
 # Styles and assets
 
-- [site.css](site.css) styles the shared navigation and the MDK split layout. On narrow screens the preview sits below the introduction.
+- [site.css](site.css) imports the shared design-system foundations and styles the AIC-specific preview and content. On narrow screens the preview sits below the introduction. Palette, common typography, navigation and buttons come from the pinned [design-system package](https://github.com/Tobias-Oberpaul/design-system), copied into ignored assets by the website build.
 - [toc.js](toc.js) marks the current section in the documentation.
 - [copy-setup.js](copy-setup.js) and [setup.css](setup.css) provide the copyable terminal block on the [setup page](../download/README.md).
 - [preview-loader.js](preview-loader.js) loads the current firmware preview and displays its version.

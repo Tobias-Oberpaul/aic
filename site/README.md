@@ -5,4 +5,4 @@
 - [Setup](download/README.md)
 - [Styles and assets](assets/README.md)
 
-In the AI Companion workspace, run `npm run website:build` to build the static site and 3D preview. The published copy contains the generated files. Relative links work under a GitHub Pages project path.
+Run `npm ci` and `npm run build:site` in this repository to prepare the shared design-system assets, then serve `site/`. GitHub Pages runs the same build before publishing. The 3D preview is supplied separately by the AI Companion release workflow; it remains product-specific. Relative links work under a GitHub Pages project path.

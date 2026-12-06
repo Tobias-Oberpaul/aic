@@ -8,6 +8,7 @@ Publish the public AI Companion website, documentation and preview.
 
 - Group [AGENTS](AGENTS-documentation.md) — Defines shared repository instructions and task-based documentation routes.
 - Group [CLAUDE](CLAUDE-documentation.md) — Loads the shared agent instructions in Claude Code.
+- Group [package-lock](package-lock-documentation.md) — Pin the shared design-system dependency for reproducible website builds.
 - Topic [product-assistant](product-assistant-documentation.md) — Project-local skills for requirements, implementation documentation, and decision records.
 - Directory [scripts/](scripts/scripts-documentation.md) — Index and validate the scoped Product Assistant documentation.
 - Directory [site/](site/site-documentation.md) — Public overview, documentation and setup pages served through GitHub Pages.

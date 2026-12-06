@@ -24,6 +24,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:site
+      - run: npm run --silent docs:finish
       - name: Apply the latest stable firmware preview
         env:
           GH_TOKEN: ${{ github.token }}
