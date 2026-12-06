@@ -2,6 +2,7 @@
 
 The product website, public documentation and firmware releases for AI Companion.
 
+- [Product Assistant for contributors](product-assistant-documentation.md)
 - [Website source](site/README.md)
 - [Desktop app](https://github.com/Tobias-Oberpaul/aic-app)
 - [Firmware releases](https://github.com/Tobias-Oberpaul/aic-website/releases)
