@@ -1,0 +1,14 @@
+# aic-website
+Publish the public AI Companion website, documentation and preview.
+
+- `README.md` — Provides the local entry points and task routes.
+
+<!-- resource-bound:index:start -->
+## Navigation
+
+- Group [AGENTS](AGENTS-documentation.md) — Defines shared repository instructions and task-based documentation routes.
+- Group [CLAUDE](CLAUDE-documentation.md) — Loads the shared agent instructions in Claude Code.
+- Topic [product-assistant](product-assistant-documentation.md) — Project-local skills for requirements, implementation documentation, and decision records.
+- Directory [scripts/](scripts/scripts-documentation.md) — Index and validate the scoped Product Assistant documentation.
+- Directory [site/](site/site-documentation.md) — Public overview, documentation and setup pages served through GitHub Pages.
+<!-- resource-bound:index:end -->

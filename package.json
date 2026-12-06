@@ -1,0 +1,9 @@
+{
+  "name": "aic-website",
+  "private": true,
+  "scripts": {
+    "docs:index": "node scripts/resource-bound-docs.mjs index",
+    "docs:check": "node scripts/resource-bound-docs.mjs check",
+    "docs:finish": "node scripts/resource-bound-finish.mjs"
+  }
+}

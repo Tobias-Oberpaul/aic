@@ -1,0 +1,12 @@
+{
+  "rootName": "aic-website",
+  "exclude": [
+    "site/assets/dotface.wasm",
+    "site/assets/preview.js",
+    "site/assets/preview-build.json",
+    "site/assets/case-pose.json"
+  ],
+  "topics": [
+    "product-assistant-documentation.md"
+  ]
+}

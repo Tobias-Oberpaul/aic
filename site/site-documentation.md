@@ -1,0 +1,14 @@
+# site
+Public overview, documentation and setup pages served through GitHub Pages.
+
+- `README.md` — Provides the local entry points and task routes.
+
+<!-- resource-bound:index:start -->
+## Navigation
+
+- Parent directory [aic-website/](../aic-website-documentation.md)
+- Group [index](index-documentation.md) — Renders the product overview and the interactive Companion preview.
+- Directory [assets/](assets/assets-documentation.md) — Assets consumed by the local website or display engine.
+- Directory [doku/](doku/doku-documentation.md) — Public documentation entry and section navigation.
+- Directory [download/](download/download-documentation.md) — Git-based app setup instructions for Windows and macOS.
+<!-- resource-bound:index:end -->
