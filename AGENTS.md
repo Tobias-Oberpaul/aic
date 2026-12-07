@@ -22,3 +22,5 @@ once from this checkout. See the repository documentation for the check scope.
 Use React for the website application. The same component tree is prerendered and hydrated; shared design-system components own common UI. Keep firmware rendering and document helpers at explicit integration boundaries initialized after hydration. Keep all product copy in authored templates and rebuild generated pages.
 
 Header dimensions, typography, navigation lines and spacing come only from the shared ProductHeader stylesheet. Do not introduce local header overrides. Compare actual consumer rendering with the DS test:header command after shared-header integration changes.
+
+Use the DS DocumentationToc for contents navigation. Pass content section IDs and stable reader/article/header refs; do not implement a local sidebar, marker tracker or responsive TOC CSS. Article content may have product-specific formatting, while the common reader and TOC geometry stay in the DS.

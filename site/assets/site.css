@@ -23,34 +23,10 @@
 .footer a { text-decoration: none; }
 .docs-layout { --docs-gutter: 32px; width: 100%; padding: 2.5rem var(--docs-gutter) 4rem; }
 .docs { width: min(1024px, calc(100vw - 384px)); margin-inline: auto; }
-.docs-toc { position: fixed; top: 50%; left: var(--docs-gutter); transform: translateY(-50%); z-index: 3; display: grid; gap: 2px; width: 44px; }
-.docs-toc a { position: relative; display: grid; align-items: center; min-height: 24px; color: var(--aic-muted); font-size: .8125rem; text-decoration: none; }
-.docs-toc a:hover, .docs-toc a[aria-current] { color: var(--text); }
-.docs-toc a[data-marker="active"] { color: var(--text); font-weight: 700; }
-.docs-toc a:focus-visible { outline: 1px solid currentColor; outline-offset: -1px; border-radius: 4px; }
-.docs-toc-marker { width: 8px; height: 2px; background: currentColor; color: color-mix(in srgb, var(--aic-muted) 55%, transparent); transition: width 180ms ease, color 180ms ease; }
-.docs-toc [data-marker="nearby"] .docs-toc-marker { width: 15px; }
-.docs-toc [data-marker="active"] .docs-toc-marker { width: 26px; color: var(--text); }
-.docs-toc a:hover .docs-toc-marker, .docs-toc a:focus-visible .docs-toc-marker { color: var(--text); }
-.docs-toc-label { display: none; }
-@media (min-width: 1024px) and (max-width: 1535px) {
-  .docs-toc a:is(:hover, :focus-visible)::after { content: attr(aria-label); position: absolute; inset-inline-start: 100%; padding: .2rem .5rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--surface); color: var(--text); white-space: nowrap; }
-}
-@media (min-width: 1536px) {
-  .docs-toc { width: max-content; }
-  .docs-toc a { grid-template-columns: 26px max-content; gap: 16px; }
-  .docs-toc-label { display: block; white-space: nowrap; }
-}
 @media (max-width: 1023px) {
   .docs-layout { --docs-anchor-offset: 64px; padding-top: 0; }
   .docs { width: 100%; padding-top: 1.5rem; }
-  .docs-toc { position: sticky; top: 0; left: auto; transform: none; display: flex; align-items: center; gap: 4px; width: auto; margin-inline: calc(-1 * var(--docs-gutter)); padding: 4px var(--docs-gutter); overflow-x: auto; scrollbar-width: none; background: var(--surface); border-bottom: 1px solid var(--line); }
-  .docs-toc a { flex: 0 0 auto; min-height: 44px; padding-inline: 8px; white-space: nowrap; }
-  .docs-toc a::after { content: attr(aria-label); font-weight: 700; visibility: hidden; grid-area: 1 / 1; }
-  .docs-toc-label { display: block; grid-area: 1 / 1; }
-  .docs-toc-marker { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .docs-toc-marker { transition: none; } }
 .docs h1, .downloads h1 { font-size: clamp(1.875rem, 4vw, 2.25rem); letter-spacing: -.025em; margin-bottom: .8rem; }
 .docs section { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); scroll-margin-top: var(--docs-anchor-offset, 1.5rem); }
 .docs section p, .docs ol, .download-help p { margin-block: .7rem 0; max-width: 70ch; }

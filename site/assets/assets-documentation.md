@@ -7,7 +7,6 @@ Assets consumed by the local website or display engine.
 - `preview-loader.js` — Loads the current firmware preview and displays its version.
 - `setup.css` — Provide the copyable terminal block on the setup page.
 - `site.css` — Imports shared theme, typography, navigation and button foundations, and retains AIC-specific preview and content styling. Run the website build to supply the ignored shared CSS assets.
-- `toc.js` — Marks the current section in the documentation.
 
 <!-- resource-bound:index:start -->
 ## Navigation
