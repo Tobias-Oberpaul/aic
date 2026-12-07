@@ -7,6 +7,7 @@ import {renderToString} from 'react-dom/server';
 const require=createRequire(import.meta.url);
 const source=join(dirname(require.resolve('@tobiasoberpaul/design-system/package.json')),'styles');
 await mkdir('site/assets/design-system',{recursive:true});
+await cp(require.resolve('@tobiasoberpaul/mdk/motion.css'),'site/assets/motion.css');
 await cp(source,'site/assets/design-system',{recursive:true});
 const compiled=await build({entryPoints:['website/app.jsx'],bundle:true,platform:'node',format:'cjs',external:['react','react/*','react-dom','react-dom/*'],jsx:'automatic',write:false});
 const module={exports:{}};new Function('module','exports','require',compiled.outputFiles[0].text)(module,module.exports,require);
@@ -25,7 +26,7 @@ for(const [file,current,script] of routes){
  }
  const state=JSON.stringify(data).replace(/</g,'\\u003c');
  const markup=renderToString(React.createElement(App,data));
- const html=template.replace(/<body([^>]*)>[\s\S]*?<\/body>/,(_,attributes)=>'<body'+attributes+'><div id="root" class="ds-site-root">'+markup+'</div><script type="application/json" id="site-data">'+state+'</script><script type="module" src="'+base+'assets/react-site.js"></script></body>');
+ const html=template.replace('</head>','<link rel="stylesheet" href="'+base+'assets/motion.css"></head>').replace(/<body([^>]*)>[\s\S]*?<\/body>/,(_,attributes)=>'<body'+attributes+'><div id="root" class="ds-site-root">'+markup+'</div><script type="application/json" id="site-data">'+state+'</script><script type="module" src="'+base+'assets/react-site.js"></script></body>');
  await writeFile('site/'+file,html);
 }
 console.log('Prerendered and hydrated React website built in site/.');
