@@ -1,3 +1,4 @@
+import {themeInitializationScript} from '@tobiasoberpaul/design-system/theme';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {dirname,join,resolve} from 'node:path';
@@ -26,7 +27,7 @@ for(const [file,current,script] of routes){
  }
  const state=JSON.stringify(data).replace(/</g,'\\u003c');
  const markup=renderToString(React.createElement(App,data));
- const html=template.replace('</head>','<link rel="stylesheet" href="'+base+'assets/motion.css"></head>').replace(/<body([^>]*)>[\s\S]*?<\/body>/,(_,attributes)=>'<body'+attributes+'><div id="root" class="ds-site-root">'+markup+'</div><script type="application/json" id="site-data">'+state+'</script><script type="module" src="'+base+'assets/react-site.js"></script></body>');
+ const html=template.replace('<head>','<head><script>'+themeInitializationScript+'</script>').replace('</head>','<link rel="stylesheet" href="'+base+'assets/motion.css"></head>').replace(/<body([^>]*)>[\s\S]*?<\/body>/,(_,attributes)=>'<body'+attributes+'><div id="root" class="ds-site-root">'+markup+'</div><script type="application/json" id="site-data">'+state+'</script><script type="module" src="'+base+'assets/react-site.js"></script></body>');
  await writeFile('site/'+file,html);
 }
 console.log('Prerendered and hydrated React website built in site/.');
