@@ -7,6 +7,6 @@ Documentation pages render the shared DocumentationToc inside a data-ds-reader s
 
 Shared content uses ds-prose and useCodeBlocks from the DS. React mounts the same CopyButton in stable portal hosts; there is no independent copying implementation or article typography. Only the device preview still initializes imperatively.
 
-ProductHeader automatically includes the shared theme control. The page application must not render a second switch. Theme classes and persistence are owned by the design system. The header and browser tab use the same SVG. After hydration, the app sets its URL fragment to the selected theme for both, including changes made with the shared toggle.
+ProductHeader automatically includes the shared theme control. The page application must not render a second switch. Theme classes and persistence are owned by the design system. The shared resolver defaults to dark independently of the OS, while a saved explicit choice takes precedence. The header and browser tab use the same SVG. After hydration, the app sets its URL fragment to the selected theme for both, including changes made with the shared toggle.
 
 Header repository actions are removed. ProductHeader supplies both theme and reduced-motion controls. useMdkReveal animates page content with MDK; the shared preference controls timing and ongoing finite transitions.

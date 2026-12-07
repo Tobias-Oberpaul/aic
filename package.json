@@ -8,7 +8,7 @@
     "build:site": "node scripts/build-site.mjs"
   },
   "devDependencies": {
-    "@tobiasoberpaul/design-system": "git+https://github.com/Tobias-Oberpaul/design-system.git#09bcb9f41558a37e4ed69589ac6f8db0d18f8dba",
+    "@tobiasoberpaul/design-system": "git+https://github.com/Tobias-Oberpaul/design-system.git#f65b4d04bc4f5d8d17cbb39dbf87ce6c93a39236",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "esbuild": "0.21.5",
