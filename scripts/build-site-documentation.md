@@ -1,4 +1,4 @@
 # build-site
-Build the website’s shared styling from its pinned npm dependency.
+Prerender and hydrate React pages while copying pinned design-system CSS.
 
-`build-site.mjs` copies the installed design-system CSS into ignored deployment assets. Run it before serving or publishing site/. Product-specific previews and content remain in this repository; never edit generated design assets.
+`build-site.mjs` bundles the shared React application for server rendering and the browser, reads authored templates, and writes the generated site pages with escaped hydration data. It copies CSS from the installed package and preserves relative project-path URLs.

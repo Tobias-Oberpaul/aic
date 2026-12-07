@@ -1,2 +1,4 @@
 node_modules/
 site/assets/design-system/
+
+site/assets/react-site.js

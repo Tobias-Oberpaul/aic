@@ -16,3 +16,7 @@ Update affected requirements for intentional behavior changes. Keep implementati
 notes beside the relevant resources, and capture consequential decisions with their
 evidence and lifecycle status. After changes, run `npm run --silent docs:finish`
 once from this checkout. See the repository documentation for the check scope.
+
+## Website framework
+
+Use React for the website application. The same component tree is prerendered and hydrated; shared design-system components own common UI. Keep firmware rendering and document helpers at explicit integration boundaries initialized after hydration. Keep all product copy in authored templates and rebuild generated pages.

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Companion connects you to your coding agent. Get notified when Codex finishes and speak your next request into the same chat.">
+  <title>AI Companion</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/site.css?v=7">
+
+</head>
+<body class="home">
+
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow">AI Companion</p>
+        <h1 id="headline">Your connection to your agent.</h1>
+        <p class="intro">Your Companion lets you know when Codex finishes a task. Hold the button and speak your follow-up. It goes to the same chat you use on your computer.</p>
+        <div class="actions"><a class="button primary" href="download/">Set up the app</a><a class="button quiet" href="doku/">Read the quickstart</a></div>
+        <ol class="flow-grid" aria-label="How it works">
+          <li><h3>Connect</h3><p>Open the app and connect your Companion over Bluetooth or USB.</p></li>
+          <li><h3>Get notified</h3><p>Your Companion shows when the reply is ready.</p></li>
+          <li><h3>Give a task</h3><p>Hold the button and speak. Whisper transcribes on your computer.</p></li>
+        </ol>
+      </div>
+      <figure class="demo" aria-label="Interactive ESP preview">
+        <div id="case-stage" class="device-scene">
+          <p id="case-status" role="status">Loading 3D preview…</p>
+          <noscript>Enable JavaScript to use the 3D preview.</noscript>
+        </div>
+        <figcaption class="demo-caption">
+          <span id="case-instructions">Try an agent state, or tap, hold or swipe the display. Drag outside the display to rotate.</span>
+          <small id="case-version" hidden></small>
+          <div id="case-states" role="group" aria-label="Simulate an agent state" hidden>
+            <button type="button" class="button quiet" data-state="idle" aria-pressed="true">Ready</button>
+            <button type="button" class="button quiet" data-state="listening" aria-pressed="false">Listening</button>
+            <button type="button" class="button quiet" data-state="working" aria-pressed="false">Working</button>
+            <button type="button" class="button quiet" data-state="done" aria-pressed="false">Done</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

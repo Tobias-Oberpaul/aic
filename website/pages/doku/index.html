@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set up AI Companion, connect it to your computer and send your first voice prompt.">
+  <title>Quickstart · AI Companion</title>
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/site.css?v=5">
+
+</head>
+<body>
+
+  <main id="main" class="docs-layout">
+    <nav class="docs-toc" aria-label="Table of contents">
+      <a href="#einrichtung" aria-label="Set up"><span class="docs-toc-marker" aria-hidden="true"></span><span class="docs-toc-label">Set up</span></a>
+      <a href="#sprechen" aria-label="Send a voice prompt"><span class="docs-toc-marker" aria-hidden="true"></span><span class="docs-toc-label">Send a voice prompt</span></a>
+      <a href="#bluetooth" aria-label="Pair over Bluetooth"><span class="docs-toc-marker" aria-hidden="true"></span><span class="docs-toc-label">Pair over Bluetooth</span></a>
+      <a href="#stand" aria-label="Compatibility"><span class="docs-toc-marker" aria-hidden="true"></span><span class="docs-toc-label">Compatibility</span></a>
+    </nav>
+    <article class="docs">
+      <h1>Quickstart</h1>
+      <p class="intro">You need a Companion and a Windows or macOS computer with Node.js 24 LTS. To try voice prompts, sign in to Codex Desktop.</p>
+      <section id="einrichtung">
+        <h2>Set up</h2>
+        <ol>
+          <li>Copy the commands from <a href="../download/">Setup</a> to clone and launch the app. On macOS, building Whisper requires CMake and the Xcode Command Line Tools. Once setup is complete, you can also use the <strong>AI Companion App</strong> shortcut.</li>
+          <li>Connect your Companion with a USB data cable. If needed, choose <strong>USB only</strong> under <strong>Settings → Connection</strong>.</li>
+          <li>Open <strong>Agents → Voice commands</strong> and download the <strong>large-v3</strong> model if needed. The one-time download is 3.1 GB. Transcription runs on your computer. Earlier app versions put these controls under <strong>Voice &amp; Connection</strong>.</li>
+        </ol>
+      </section>
+      <section id="sprechen">
+        <h2>Send a voice prompt</h2>
+        <ol>
+          <li>Send a message in the Codex Desktop chat you want to use. If multiple chats are available, you can choose one as your voice target in the Companion app.</li>
+          <li>Wait until the app shows that the chat is connected.</li>
+          <li>Hold the middle button, speak your request and release the button. Open the same chat to see your message and the reply.</li>
+        </ol>
+      </section>
+      <section id="bluetooth">
+        <h2>Pair over Bluetooth</h2>
+        <p>Unplug the USB data cable before pairing. Hold the middle button for about three seconds. Select <strong>AI Companion Pair</strong> in your computer's Bluetooth settings and enter the PIN from the Companion display if prompted.</p>
+        <p>Open the Companion app and choose <strong>Bluetooth, else USB</strong> or <strong>Bluetooth only</strong>. When the app shows <strong>Connected</strong>, it can communicate with the device. If pairing fails, connect over USB.</p>
+      </section>
+      <section id="stand">
+        <h2>Preview compatibility</h2>
+        <dl class="facts">
+          <div><dt>Codex Desktop · Windows</dt><dd>Sending voice prompts to an existing chat over USB has been tested.</dd></div>
+          <div><dt>Live activity indicator</dt><dd>The on-device indicator is in development. Try the Working state on the home page.</dd></div>
+          <div><dt>Bluetooth</dt><dd>Pairing mode is available. End-to-end pairing and reconnection are still being tested.</dd></div>
+          <div><dt>Kiro and Claude Code</dt><dd>Experimental integrations. Automatic delivery to native chats is in development.</dd></div>
+          <div><dt>macOS</dt><dd>The end-to-end voice workflow still needs testing with a physical device.</dd></div>
+        </dl>
+      </section>
+    </article>
+  </main>
+  <footer class="footer wrap"><span>AI Companion</span><a href="https://github.com/Tobias-Oberpaul/aic-app">App on GitHub</a></footer>
+</body>
+</html>

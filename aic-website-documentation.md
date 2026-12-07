@@ -12,4 +12,5 @@ Publish the public AI Companion website, documentation and preview.
 - Topic [product-assistant](product-assistant-documentation.md) — Project-local skills for requirements, implementation documentation, and decision records.
 - Directory [scripts/](scripts/scripts-documentation.md) — Index and validate the scoped Product Assistant documentation.
 - Directory [site/](site/site-documentation.md) — Public overview, documentation and setup pages served through GitHub Pages.
+- Directory [website/](website/website-documentation.md) — Own the React website application and its authored page templates.
 <!-- resource-bound:index:end -->
