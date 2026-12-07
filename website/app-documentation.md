@@ -7,4 +7,4 @@ Documentation pages render the shared DocumentationToc inside a data-ds-reader s
 
 Shared content uses ds-prose and useCodeBlocks from the DS. React mounts the same CopyButton in stable portal hosts; there is no independent copying implementation or article typography. Only the device preview still initializes imperatively.
 
-ProductHeader automatically includes the shared theme control. The page application must not render a second switch. Theme classes and persistence are owned by the design system.
+ProductHeader automatically includes the shared theme control. The page application must not render a second switch. Theme classes and persistence are owned by the design system. The header and browser tab use the same SVG. After hydration, the app sets its URL fragment to the selected theme for both, including changes made with the shared toggle.
