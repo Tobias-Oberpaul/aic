@@ -1,7 +1,7 @@
 # Styles and assets
 
 - [site.css](site.css) imports the shared design-system foundations and styles the AIC-specific preview and content. On narrow screens the preview sits below the introduction. Palette, common typography, navigation and buttons come from the pinned [design-system package](https://github.com/Tobias-Oberpaul/design-system), copied into ignored assets by the website build.
-- [copy-setup.js](copy-setup.js) and [setup.css](setup.css) provide the copyable terminal block on the [setup page](../download/README.md).
+- Setup code panels and copy controls use the shared DS code-block integration in the React application.
 - [preview-loader.js](preview-loader.js) loads the current firmware preview and displays its version.
 - The build adds the bundled Creator preview `preview.js`, the firmware module `dotface.wasm` and the standing pose `case-pose.json`. The built-in agent simulations use the firmware module.
 - [icon.png](icon.png) is a copy of the official Companion icon from `packages/brand/icon-1024.png`.

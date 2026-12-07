@@ -24,3 +24,5 @@ Use React for the website application. The same component tree is prerendered an
 Header dimensions, typography, navigation lines and spacing come only from the shared ProductHeader stylesheet. Do not introduce local header overrides. Compare actual consumer rendering with the DS test:header command after shared-header integration changes.
 
 Use the DS DocumentationToc for contents navigation. Pass content section IDs and stable reader/article/header refs; do not implement a local sidebar, marker tracker or responsive TOC CSS. Article content may have product-specific formatting, while the common reader and TOC geometry stay in the DS.
+
+Use ds-prose, shared code-block controls and the canonical website-content.css recipes for content UI. Do not define local typography, table, code panel or button variants. Validate all published routes, including interactive states, when integrating shared styles.

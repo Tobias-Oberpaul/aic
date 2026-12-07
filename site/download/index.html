@@ -7,32 +7,15 @@
   <title>Setup · AI Companion</title>
   <link rel="icon" href="../assets/icon.png">
   <link rel="stylesheet" href="../assets/site.css?v=5">
-  <link rel="stylesheet" href="../assets/setup.css?v=2">
 
 </head>
-<body><div id="root" class="ds-site-root"><link rel="preload" as="image" href="../assets/icon.png"/><a class="skip" href="#main">Skip to content</a><header data-ds-header="" class="top ds-website-header"><div class="shell-title"><div data-header-brand=""><a class="brand" href="../"><img src="../assets/icon.png" alt="" width="28" height="28"/> AI Companion</a></div><nav data-header-nav="" aria-label="Main navigation" class="shell-view-group aip-header-navigation"><a href="../">Overview</a><a href="../doku/">Documentation</a><a href="../download/" aria-current="page">Setup</a></nav></div><div data-header-actions="" class="shell-switches"><a class="source-link" href="https://github.com/Tobias-Oberpaul/aic-app">App on GitHub</a></div></header><main id="main" class="wrap downloads">
+<body><div id="root" class="ds-site-root"><link rel="preload" as="image" href="../assets/icon.png"/><a class="skip" href="#main">Skip to content</a><header data-ds-header="" class="top ds-website-header"><div class="shell-title"><div data-header-brand=""><a class="brand" href="../"><img src="../assets/icon.png" alt="" width="28" height="28"/> AI Companion</a></div><nav data-header-nav="" aria-label="Main navigation" class="shell-view-group aip-header-navigation"><a href="../">Overview</a><a href="../doku/">Documentation</a><a href="../download/" aria-current="page">Setup</a></nav></div><div data-header-actions="" class="shell-switches"><a class="source-link" href="https://github.com/Tobias-Oberpaul/aic-app">App on GitHub</a></div></header><main id="main" class="ds-content-page ds-prose">
     <h1>Set up AI Companion</h1>
     <p class="intro">Open Command Prompt on Windows or Terminal on macOS in the folder where you want to keep the project. Run these commands in order.</p>
-    <section class="setup-terminal" aria-label="Terminal commands">
-      <div class="setup-terminal-bar">
-        <span>Terminal</span>
-        <button class="button quiet" type="button" id="copy-setup" hidden>
-          <span class="copy-label">Copy commands</span>
-          <span class="copy-confirmation">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m5 12 4 4L19 6"></path>
-            </svg>
-            Copied
-          </span>
-        </button>
-      </div>
-      <pre tabindex="0"><code id="setup-commands">git clone https://github.com/Tobias-Oberpaul/aic-app.git
+    <pre tabindex="0" data-code-label="Terminal"><code id="setup-commands">git clone https://github.com/Tobias-Oberpaul/aic-app.git
 cd aic-app
 npm run app:setup
 npm run app:launch</code></pre>
-    </section>
-    <p class="setup-copy-status sr-only" id="copy-status" role="status"></p>
     <section class="download-help">
       <h2>Prerequisites</h2>
       <p>You need Git and Node.js 24 LTS. On macOS, building Whisper also requires CMake and the Xcode Command Line Tools.</p>
@@ -42,5 +25,5 @@ npm run app:launch</code></pre>
         <a href="../doku/">Read the quickstart</a>
       </div>
     </section>
-  </main><footer class="footer wrap"><span>AI Companion</span><a href="https://github.com/Tobias-Oberpaul/aic-app">App on GitHub</a></footer></div><script type="application/json" id="site-data">{"base":"../","current":"Setup","content":"\r\n    \u003ch1>Set up AI Companion\u003c/h1>\r\n    \u003cp class=\"intro\">Open Command Prompt on Windows or Terminal on macOS in the folder where you want to keep the project. Run these commands in order.\u003c/p>\r\n    \u003csection class=\"setup-terminal\" aria-label=\"Terminal commands\">\r\n      \u003cdiv class=\"setup-terminal-bar\">\r\n        \u003cspan>Terminal\u003c/span>\r\n        \u003cbutton class=\"button quiet\" type=\"button\" id=\"copy-setup\" hidden>\r\n          \u003cspan class=\"copy-label\">Copy commands\u003c/span>\r\n          \u003cspan class=\"copy-confirmation\">\r\n            \u003csvg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\"\r\n              stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\r\n              \u003cpath d=\"m5 12 4 4L19 6\">\u003c/path>\r\n            \u003c/svg>\r\n            Copied\r\n          \u003c/span>\r\n        \u003c/button>\r\n      \u003c/div>\r\n      \u003cpre tabindex=\"0\">\u003ccode id=\"setup-commands\">git clone https://github.com/Tobias-Oberpaul/aic-app.git\r\ncd aic-app\r\nnpm run app:setup\r\nnpm run app:launch\u003c/code>\u003c/pre>\r\n    \u003c/section>\r\n    \u003cp class=\"setup-copy-status sr-only\" id=\"copy-status\" role=\"status\">\u003c/p>\r\n    \u003csection class=\"download-help\">\r\n      \u003ch2>Prerequisites\u003c/h2>\r\n      \u003cp>You need Git and Node.js 24 LTS. On macOS, building Whisper also requires CMake and the Xcode Command Line Tools.\u003c/p>\r\n      \u003cp>After setup, open \u003cstrong>AI Companion App\u003c/strong> from the desktop shortcut on Windows or \u003cstrong>Applications\u003c/strong> on macOS. You can enable launch at login in the app.\u003c/p>\r\n      \u003cdiv class=\"setup-links\">\r\n        \u003ca href=\"https://github.com/Tobias-Oberpaul/aic-app\">App repository on GitHub\u003c/a>\r\n        \u003ca href=\"../doku/\">Read the quickstart\u003c/a>\r\n      \u003c/div>\r\n    \u003c/section>\r\n  ","mainClass":"wrap downloads","footer":"\u003cspan>AI Companion\u003c/span>\u003ca href=\"https://github.com/Tobias-Oberpaul/aic-app\">App on GitHub\u003c/a>","scripts":["../assets/copy-setup.js?v=3"]}</script><script type="module" src="../assets/react-site.js"></script></body>
+  </main><footer class="ds-footer wrap"><span>AI Companion</span><a href="https://github.com/Tobias-Oberpaul/aic-app">App on GitHub</a></footer></div><script type="application/json" id="site-data">{"base":"../","current":"Setup","content":"\r\n    \u003ch1>Set up AI Companion\u003c/h1>\r\n    \u003cp class=\"intro\">Open Command Prompt on Windows or Terminal on macOS in the folder where you want to keep the project. Run these commands in order.\u003c/p>\r\n    \u003cpre tabindex=\"0\" data-code-label=\"Terminal\">\u003ccode id=\"setup-commands\">git clone https://github.com/Tobias-Oberpaul/aic-app.git\r\ncd aic-app\r\nnpm run app:setup\r\nnpm run app:launch\u003c/code>\u003c/pre>\r\n    \u003csection class=\"download-help\">\r\n      \u003ch2>Prerequisites\u003c/h2>\r\n      \u003cp>You need Git and Node.js 24 LTS. On macOS, building Whisper also requires CMake and the Xcode Command Line Tools.\u003c/p>\r\n      \u003cp>After setup, open \u003cstrong>AI Companion App\u003c/strong> from the desktop shortcut on Windows or \u003cstrong>Applications\u003c/strong> on macOS. You can enable launch at login in the app.\u003c/p>\r\n      \u003cdiv class=\"setup-links\">\r\n        \u003ca href=\"https://github.com/Tobias-Oberpaul/aic-app\">App repository on GitHub\u003c/a>\r\n        \u003ca href=\"../doku/\">Read the quickstart\u003c/a>\r\n      \u003c/div>\r\n    \u003c/section>\r\n  ","mainClass":"ds-content-page ds-prose","footer":"\u003cspan>AI Companion\u003c/span>\u003ca href=\"https://github.com/Tobias-Oberpaul/aic-app\">App on GitHub\u003c/a>","scripts":[]}</script><script type="module" src="../assets/react-site.js"></script></body>
 </html>

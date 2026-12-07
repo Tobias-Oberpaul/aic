@@ -1,11 +1,12 @@
-import React,{useEffect,useMemo,useRef} from 'react';
+import React,{useEffect,useRef} from 'react';
 import {ProductHeader} from '@tobiasoberpaul/design-system/product-header';
+import {useCodeBlocks} from '@tobiasoberpaul/design-system/code-block';
 import {DocumentationToc} from '@tobiasoberpaul/design-system/documentation-toc';
 
 export function App({base,current,content,mainClass,footer,scripts,sections=[]}){
  const root=useRef(null),article=useRef(null),header=useRef(null);
  const documentation=current==='Documentation';
- const pageContent=useMemo(()=>({__html:content}),[content]);
+ const {content:pageContent,controls}=useCodeBlocks(article,content);
  useEffect(()=>{
   // Imperative device and document helpers initialize only after React owns the page.
   for(const script of scripts)import(new URL(script,location.href).href).catch(error=>console.error('Page integration failed:',error));
@@ -18,8 +19,8 @@ export function App({base,current,content,mainClass,footer,scripts,sections=[]})
    actions={<a className="source-link" href="https://github.com/Tobias-Oberpaul/aic-app">App on GitHub</a>}/>
   <>{documentation?<main id="main" className="documentation" data-ds-reader="" ref={root}>
     <DocumentationToc sections={sections} root={root} article={article} header={header}/>
-    <article ref={article} className="docs"><div dangerouslySetInnerHTML={pageContent}/>{footer&&<footer className="footer" dangerouslySetInnerHTML={{__html:footer}}/>}</article>
-   </main>:<><main id="main" className={mainClass||undefined} dangerouslySetInnerHTML={pageContent}/>{footer&&<footer className="footer wrap" dangerouslySetInnerHTML={{__html:footer}}/>}</>}
-  </>
+    <article ref={article} className="ds-prose"><div dangerouslySetInnerHTML={pageContent}/>{footer&&<footer className="ds-footer" dangerouslySetInnerHTML={{__html:footer}}/>}</article>
+   </main>:<><main id="main" ref={article} className={mainClass||undefined} dangerouslySetInnerHTML={pageContent}/>{footer&&<footer className="ds-footer wrap" dangerouslySetInnerHTML={{__html:footer}}/>}</>}
+  </>{controls}
  </>;
 }
