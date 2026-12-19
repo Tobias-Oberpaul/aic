@@ -64,17 +64,10 @@
 }
 
 .setup-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:48px;}
-/* Setup: app tour. The segmented control picks the page; CSS shows the matching screenshot in the current theme. */
-.app-tour-tabs { margin-bottom: 20px; }
-.app-tour-page { margin: 0; }
-.app-tour:has(input[value="overview"]:checked) .app-tour-page:not([data-page="overview"]),
-.app-tour:has(input[value="connections"]:checked) .app-tour-page:not([data-page="connections"]),
-.app-tour:has(input[value="settings"]:checked) .app-tour-page:not([data-page="settings"]) { display: none; }
-.app-shot { overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: 12px; background: hsl(var(--background)); box-shadow: 0 1px 2px #0000000d, 0 12px 32px -12px #00000026; }
-.app-shot img { display: block; width: 100%; height: auto; }
-.app-shot-dark, [data-theme="dark"] .app-shot-light { display: none !important; }
-[data-theme="dark"] .app-shot-dark { display: block !important; }
-.app-tour-page figcaption { margin-top: 16px; max-width: 62ch; color: hsl(var(--muted-foreground)); font-size: var(--ds-text-size); line-height: var(--ds-text-leading); }
+/* Setup: the real app renderer (site/app/) in a window frame; it scrolls inside. */
+.app-window { overflow: hidden; height: min(640px, 80svh); border: 1px solid hsl(var(--border)); border-radius: 12px; background: hsl(var(--background)); box-shadow: 0 1px 2px #0000000d, 0 12px 32px -12px #00000026; }
+.app-window iframe { display: block; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }
+@media (max-width: 767px) { .app-window { height: min(480px, 70svh); } }
 /* Setup: numbered install steps with a rail. */
 .ds-prose ol.setup-steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
 .setup-steps > li { counter-increment: step; position: relative; margin: 0; padding: 0 0 32px 48px; }

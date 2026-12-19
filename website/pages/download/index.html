@@ -6,7 +6,7 @@
   <meta name="description" content="Install the AI Companion app on Windows or macOS. It connects your Companion to your agents and changes its settings.">
   <title>Setup · AI Companion</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../assets/site.css?v=14">
+  <link rel="stylesheet" href="../assets/site.css?v=15">
 </head>
 <body>
   <main id="main" class="ds-content-page ds-prose setup">
@@ -15,38 +15,6 @@
       <h1>Set up AI Companion</h1>
       <p class="page-header-description">The AI Companion app runs on your computer. It connects your Companion over Bluetooth or USB, links it to your agents and changes its settings. Install it once on each computer you want to use.</p>
     </header>
-
-    <section class="app-tour" aria-labelledby="app-heading">
-      <h2 id="app-heading">The app</h2>
-      <div class="ds-segmented-control app-tour-tabs" role="radiogroup" aria-label="App page">
-        <label><input type="radio" name="app-page" value="overview" checked><span>Overview</span></label>
-        <label><input type="radio" name="app-page" value="connections"><span>Connections</span></label>
-        <label><input type="radio" name="app-page" value="settings"><span>Settings</span></label>
-      </div>
-      <div class="app-tour-pages">
-        <figure class="app-tour-page" data-page="overview">
-          <div class="app-shot">
-            <img class="app-shot-light" src="../assets/app/overview-light.webp" width="1920" height="1080" alt="Overview page of the AI Companion app: the Companion is connected over Bluetooth, battery at 82 percent, linked to the chat Website redesign, with quick commands below." loading="lazy">
-            <img class="app-shot-dark" src="../assets/app/overview-dark.webp" width="1920" height="1080" alt="" loading="lazy">
-          </div>
-          <figcaption><strong>Overview.</strong> Whether the Companion is connected, its battery and the chat it talks to. Quick commands test sound and brightness.</figcaption>
-        </figure>
-        <figure class="app-tour-page" data-page="connections">
-          <div class="app-shot">
-            <img class="app-shot-light" src="../assets/app/connections-light.webp" width="1920" height="1080" alt="Connections page: two connected computers, MacBook Pro with push-to-talk and Studio PC, a tile to pair another computer, and the connection type Bluetooth, else USB." loading="lazy">
-            <img class="app-shot-dark" src="../assets/app/connections-dark.webp" width="1920" height="1080" alt="" loading="lazy">
-          </div>
-          <figcaption><strong>Connections.</strong> Up to three computers share one Companion. Approvals go back to the computer that asked; push-to-talk goes to the chat you used last.</figcaption>
-        </figure>
-        <figure class="app-tour-page" data-page="settings">
-          <div class="app-shot">
-            <img class="app-shot-light" src="../assets/app/settings-light.webp" width="1920" height="1080" alt="Settings page: choose the character Dot, Monster or Robot, brightness, display colour and sound." loading="lazy">
-            <img class="app-shot-dark" src="../assets/app/settings-dark.webp" width="1920" height="1080" alt="" loading="lazy">
-          </div>
-          <figcaption><strong>Settings.</strong> Character, brightness, colour and sound of the Companion, plus battery, launch at login and firmware updates.</figcaption>
-        </figure>
-      </div>
-    </section>
 
     <section aria-labelledby="install-heading">
       <h2 id="install-heading">Install</h2>
@@ -69,6 +37,14 @@ npm run app:launch</code></pre>
           <p>Later, open <strong>AI Companion App</strong> from the desktop shortcut on Windows or from <strong>Applications</strong> on macOS. Launch at login is under Settings.</p>
         </li>
       </ol>
+    </section>
+
+    <section class="app-demo" aria-labelledby="app-heading">
+      <h2 id="app-heading">Try the app</h2>
+      <p>This is the real app with sample data. Click through its pages and scroll; nothing is sent to a device.</p>
+      <div class="app-window">
+        <iframe src="../app/#home" title="AI Companion app with sample data" loading="lazy"></iframe>
+      </div>
     </section>
 
     <div class="setup-links">
