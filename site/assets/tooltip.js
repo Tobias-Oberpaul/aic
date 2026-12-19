@@ -30,13 +30,15 @@ function adopt(el) {
 }
 const scan = (root) => {
   if (root.nodeType !== 1) return;
-  if (root.hasAttribute('title') && !root.closest('svg, iframe')) adopt(root);
-  for (const el of root.querySelectorAll('[title]')) if (!el.closest('svg')) adopt(el);
+  // iframe titles are their accessible name, not a hint: leave them alone.
+  const skip = (el) => el.closest('svg') || el.tagName === 'IFRAME';
+  if (root.hasAttribute('title') && !skip(root)) adopt(root);
+  for (const el of root.querySelectorAll('[title]')) if (!skip(el)) adopt(el);
 };
 scan(document.body);
 new MutationObserver((records) => {
   for (const r of records) {
-    if (r.type === 'attributes') { if (r.target.hasAttribute('title')) adopt(r.target); }
+    if (r.type === 'attributes') { if (r.target.hasAttribute('title') && r.target.tagName !== 'IFRAME') adopt(r.target); }
     else for (const n of r.addedNodes) scan(n);
   }
 }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['title'] });

@@ -10,7 +10,7 @@ export const PAGES = {
   privacy: { en: 'privacy/index.html', de: 'de/datenschutz/index.html' },
 };
 // Loaded on every page.
-export const SHARED_SCRIPTS = ['assets/tooltip.js?v=2', 'assets/site-locale.js?v=1'];
+export const SHARED_SCRIPTS = ['assets/tooltip.js?v=3', 'assets/site-locale.js?v=1'];
 export const NAV = ['home', 'docs'];
 export const LEGAL = ['legal', 'privacy'];
 // Former addresses that now forward.
