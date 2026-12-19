@@ -1,9 +1,10 @@
-// Interactive map of what flows between the agents, the AI Companion app and the device.
-// Opens full screen from [data-flow-map-open] or ?map=open. Hovering, focusing or tapping a
-// node brings it and its connections into focus, dims the rest and explains it in the card
-// at the bottom right. The copy and layout are authored in the page (#flow-map-data).
+// Interactive map of what flows between the agents, the AI Companion app and the device,
+// drawn inline in #flow-map with the site's design tokens (light and dark theme). Hovering,
+// focusing or tapping an item brings it and its connections into focus, dims the rest and
+// explains it in the card at the bottom right. Layout and copy: #flow-map-data in the page.
 const data = JSON.parse(document.getElementById('flow-map-data')?.textContent || 'null');
-const openers = document.querySelectorAll('[data-flow-map-open]');
+const host = document.getElementById('flow-map');
+const MIN_SCALE = 0.55;                                // below: the map scrolls sideways
 const SVG = 'http://www.w3.org/2000/svg';
 const R = 8;                                            // corner radius of the connections
 
@@ -86,8 +87,7 @@ function build() {
     canvas.append(node);
   };
   for (const g of data.groups) {
-    const head = el('span', { class: 'fm-group-title' },
-      g.badge ? el('span', { class: 'fm-badge', text: g.badge }) : null, g.label);
+    const head = el('span', { class: 'fm-group-title', text: g.label });
     const node = el(g.info ? 'button' : 'div', { class: `fm-group fm-group--${g.style || 'section'}`, type: g.info ? 'button' : undefined }, head);
     if (!g.info) node.removeAttribute('type');
     place(g, node);
@@ -97,8 +97,7 @@ function build() {
     const node = el('button', { type: 'button', class: `fm-node fm-node--${n.kind || 'chip'}` },
       el('span', { class: 'fm-label', text: n.label }),
       n.tag ? el('span', { class: 'fm-tag', text: n.tag }) : null,
-      n.sub ? el('span', { class: 'fm-sub', text: n.sub }) : null,
-      n.code ? el('span', { class: 'fm-code', text: n.code }) : null);
+      n.sub ? el('span', { class: 'fm-sub', text: n.sub }) : null);
     place(n, node);
   }
   const paths = data.edges.map((e) => {
@@ -157,76 +156,27 @@ function build() {
   canvas.addEventListener('pointerleave', () => { if (!pinned) clear(); });
   canvas.addEventListener('focusin', (ev) => { const id = idOf(ev.target); if (id) { pinned = null; show(id); } });
   canvas.addEventListener('click', (ev) => {
-    if (moved) return;
     const id = idOf(ev.target);
     if (!id || !about(id) || pinned === id) { pinned = null; clear(); return; }
     pinned = id;
     show(id);
   });
 
-  // ---- overlay: drag or scroll to look around ----
-  const viewport = el('div', { class: 'fm-viewport', tabindex: '-1' }, canvas);
-  const close = el('button', { type: 'button', class: 'fm-close ds-button ds-button--secondary ds-button--size-sm', text: data.close });
+  // ---- inline frame: the map scales to the width, the card sits at its bottom right ----
   const legend = el('ul', { class: 'fm-legend' }, ...data.legend.map((l) => el('li', { class: `fm-legend--${l.tone}`, text: l.label })));
-  const dialog = el('div', { class: 'fm-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': data.title, hidden: '' },
-    el('div', { class: 'fm-top' }, el('p', { class: 'fm-title', text: data.title }), legend, close), viewport, card);
-  document.body.append(dialog);
-
-  let drag = null, moved = false;
-  viewport.addEventListener('pointerdown', (ev) => {
-    if (ev.button !== 0) return;
-    drag = { x: ev.clientX, y: ev.clientY, l: viewport.scrollLeft, t: viewport.scrollTop, id: ev.pointerId };
-    moved = false;
-  });
-  viewport.addEventListener('pointermove', (ev) => {
-    if (!drag || ev.pointerId !== drag.id) return;
-    const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
-    if (!moved && Math.hypot(dx, dy) < 6) return;
-    if (!moved) { moved = true; viewport.setPointerCapture(ev.pointerId); viewport.classList.add('is-dragging'); }
-    viewport.scrollLeft = drag.l - dx;
-    viewport.scrollTop = drag.t - dy;
-  });
-  const end = () => { drag = null; viewport.classList.remove('is-dragging'); setTimeout(() => { moved = false; }, 0); };
-  viewport.addEventListener('pointerup', end);
-  viewport.addEventListener('pointercancel', end);
-
-  let opener = null;
-  const setParam = (on) => {
-    const url = new URL(location.href);
-    if (on) url.searchParams.set('map', 'open'); else url.searchParams.delete('map');
-    history.replaceState(history.state, '', url);
+  const scroller = el('div', { class: 'fm-scroller' }, el('div', { class: 'fm-stage' }, canvas));
+  host.replaceChildren(legend, el('div', { class: 'fm-frame' }, scroller, card));
+  const stage = scroller.firstChild;
+  const fit = () => {
+    const k = Math.max(MIN_SCALE, Math.min(1, scroller.clientWidth / data.width));
+    canvas.style.transform = `scale(${k})`;
+    stage.style.width = `${data.width * k}px`;
+    stage.style.height = `${data.height * k}px`;
   };
-  const open = (from) => {
-    opener = from || document.activeElement;
-    dialog.hidden = false;
-    document.documentElement.classList.add('fm-open');
-    // fit the whole map on screen when it is smaller (down to 60 %), then centre it
-    canvas.style.zoom = String(Math.min(1, Math.max(0.6, (viewport.clientWidth - 48) / data.width)));
-    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
-    viewport.scrollTop = 0;
-    close.focus();
-    setParam(true);
-  };
-  const shut = () => {
-    dialog.hidden = true;
-    document.documentElement.classList.remove('fm-open');
-    pinned = null;
-    clear();
-    setParam(false);
-    opener?.focus?.();
-  };
-  close.addEventListener('click', shut);
-  dialog.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape') { ev.preventDefault(); shut(); return; }
-    if (ev.key !== 'Tab') return;
-    // keep focus inside the dialog
-    const items = [close, ...dialog.querySelectorAll('.fm-canvas button')];
-    const i = items.indexOf(document.activeElement);
-    if (ev.shiftKey && i <= 0) { ev.preventDefault(); items[items.length - 1].focus(); }
-    else if (!ev.shiftKey && i === items.length - 1) { ev.preventDefault(); items[0].focus(); }
-  });
-  for (const b of openers) b.addEventListener('click', () => open(b));
-  if (new URLSearchParams(location.search).get('map') === 'open') open();
+  new ResizeObserver(fit).observe(scroller);
+  fit();
+  host.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { pinned = null; clear(); } });
+  if (new URLSearchParams(location.search).get('map') === 'open') host.scrollIntoView({ block: 'start' });
 }
 
-if (data && openers.length) build();
+if (data && host) build();

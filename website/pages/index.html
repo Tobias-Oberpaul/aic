@@ -42,16 +42,15 @@
         </figcaption>
       </figure>
     </section>
-    <section class="flow-teaser" aria-labelledby="flow-title">
+    <section class="flow-section" id="how-it-connects" aria-labelledby="flow-title">
       <div>
         <p class="ds-eyebrow">How it connects</p>
         <h2 id="flow-title">From your agent to your desk and back.</h2>
-        <p>See what goes where: approvals, status, voice and firmware updates, across several computers, and what never leaves your computer.</p>
+        <p class="intro">Point at a part to see what flows in and out: approvals, status, voice and firmware updates, across several computers, and what never leaves your computer.</p>
       </div>
-      <button type="button" class="ds-button ds-button--outline ds-button--size-default" data-flow-map-open>Open the map</button>
+      <div id="flow-map" class="flow-map" aria-label="Connection map"><p class="intro">The connection map needs JavaScript.</p></div>
       <script type="application/json" id="flow-map-data">{
  "title": "How the AI Companion connects",
- "close": "Close",
  "width": 1800,
  "height": 950,
  "boundaries": [
@@ -79,7 +78,6 @@
    "y": 80,
    "w": 360,
    "h": 400,
-   "badge": "A",
    "label": "Your agents",
    "kicker": "Agents",
    "info": "The coding agents you already use. They keep working in their own windows; the Companion only adds approvals, status and voice. Several agents and windows can be connected at the same time."
@@ -90,7 +88,6 @@
    "y": 80,
    "w": 720,
    "h": 680,
-   "badge": "C",
    "label": "This computer · AI Companion app",
    "kicker": "App",
    "info": "The desktop app runs on each computer that uses the Companion. It connects your agents to the device, transcribes speech locally and keeps the firmware up to date. Everything it offers to other programs listens on this computer only."
@@ -137,7 +134,6 @@
    "y": 80,
    "w": 540,
    "h": 680,
-   "badge": "D",
    "label": "AI Companion",
    "kicker": "Device",
    "info": "The Companion on your desk. It shows what your agents are doing, asks you to approve risky steps, and records your voice while you hold the middle button."
@@ -172,7 +168,6 @@
    "y": 800,
    "w": 1320,
    "h": 110,
-   "badge": "P",
    "label": "Privacy and safety",
    "kicker": "Principles",
    "info": "How the pieces protect your work and your voice."
@@ -281,7 +276,7 @@
    "w": 166,
    "h": 36,
    "label": "PermissionRequest",
-   "kind": "mono"
+   "kind": "chip"
   },
   {
    "id": "hook-pretooluse",
@@ -291,7 +286,7 @@
    "w": 166,
    "h": 36,
    "label": "PreToolUse",
-   "kind": "mono"
+   "kind": "chip"
   },
   {
    "id": "hook-userpromptsubmit",
@@ -301,7 +296,7 @@
    "w": 166,
    "h": 36,
    "label": "UserPromptSubmit",
-   "kind": "mono"
+   "kind": "chip"
   },
   {
    "id": "hook-stop",
@@ -311,7 +306,7 @@
    "w": 166,
    "h": 36,
    "label": "Stop",
-   "kind": "mono"
+   "kind": "chip"
   },
   {
    "id": "bridge",
@@ -322,7 +317,6 @@
    "h": 250,
    "label": "Bridge",
    "kind": "engine",
-   "code": "APP",
    "kicker": "App",
    "info": "The heart of the app. It keeps the Bluetooth link to the Companion, passes approval requests to the device and the answers back to the agent, and routes push-to-talk audio to Whisper."
   },
@@ -418,7 +412,6 @@
    "h": 250,
    "label": "Companion firmware",
    "kind": "engine",
-   "code": "ESP",
    "kicker": "Device",
    "info": "Runs the face, buttons, microphone and Bluetooth. It answers each approval itself: automatically in auto mode, or after your swipe or button press. Risky commands are always asked."
   },
