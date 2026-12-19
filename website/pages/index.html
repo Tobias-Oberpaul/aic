@@ -7,7 +7,7 @@
   <title>AI Companion</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/site.css?v=7">
-  <link rel="stylesheet" href="assets/flow-map.css?v=2">
+  <link rel="stylesheet" href="assets/flow-map.css?v=3">
 
 </head>
 <body class="home">
@@ -46,7 +46,7 @@
       <div>
         <p class="ds-eyebrow">How it connects</p>
         <h2 id="flow-title">From your agent to your desk and back.</h2>
-        <p class="intro">Point at a part to see what flows in and out: approvals, status, voice and firmware updates, across several computers, and what never leaves your computer.</p>
+        <p class="intro">Approvals, status, voice and firmware updates, across several computers, and what never leaves your computer. Open the map to point at any part and see what flows in and out.</p>
       </div>
       <div id="flow-map" class="flow-map" aria-label="Connection map"><p class="intro">The connection map needs JavaScript.</p></div>
       <script type="application/json" id="flow-map-data">{
@@ -702,6 +702,49 @@
    "both": true,
    "label": "their own approvals, status and voice",
    "from": "others"
+  }
+ ],
+ "explore": "Explore the system",
+ "backToTour": "Back to tour",
+ "pause": "Pause",
+ "play": "Play",
+ "previous": "Previous part",
+ "next": "Next part",
+ "tour": [
+  {
+   "title": "From your agent to your desk and back"
+  },
+  {
+   "id": "agents",
+   "title": "Your agents"
+  },
+  {
+   "id": "hooks",
+   "title": "Agent hooks ask before risky steps"
+  },
+  {
+   "id": "bridge",
+   "title": "The app connects everything"
+  },
+  {
+   "id": "esp",
+   "title": "The Companion decides and shows"
+  },
+  {
+   "id": "whisper",
+   "title": "Your voice stays on this computer"
+  },
+  {
+   "id": "voice",
+   "title": "Prompts go into the open chat"
+  },
+  {
+   "id": "others",
+   "title": "Up to three computers at once"
+  },
+  {
+   "id": "privacy",
+   "title": "Privacy and safety"
   }
  ]
 }</script>
