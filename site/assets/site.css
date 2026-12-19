@@ -40,8 +40,9 @@
 .case-swatch:has(:checked) { background: hsl(var(--secondary)); }
 .case-swatch:has(:focus-visible) { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
 /* Both marks share one frame and scale, so the base shell reads as the figure minus its attachments. */
-.case-shape-icon { width: 26px; height: 26px; background: currentColor; -webkit-mask: url(favicon.svg) center / contain no-repeat; mask: url(favicon.svg) center / contain no-repeat; }
-#case-shape[aria-pressed="false"] .case-shape-icon { -webkit-mask-image: url(companion-base.svg); mask-image: url(companion-base.svg); }
+/* The icon shows the shape a click switches to (data-next). */
+.case-shape-icon { width: 26px; height: 26px; background: currentColor; -webkit-mask: url(companion-base.svg) center / contain no-repeat; mask: url(companion-base.svg) center / contain no-repeat; }
+#case-shape[data-next="full"] .case-shape-icon { -webkit-mask-image: url(favicon.svg); mask-image: url(favicon.svg); }
 .flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:43rem;}
 .facts { margin: .85rem 0 0; }
 .facts div { display: grid; grid-template-columns: minmax(115px, 1fr) 2fr; gap: .8rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
