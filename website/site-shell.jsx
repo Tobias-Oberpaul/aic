@@ -45,6 +45,7 @@ export function OpenSourceCard({lang}) {
   return <div id="open-source" className="oss-card" popover="auto" role="dialog" aria-labelledby="open-source-title">
     <h2 id="open-source-title">{s.openSourceTitle}</h2>
     <dl>{SOURCES.map(([key, name, url]) => <div key={key}><dt>{s.sources[key]}</dt><dd><a href={url}>{s.onGitHub(name)}</a></dd></div>)}</dl>
+    <p className="oss-licence">{s.licence}</p>
     <h3>{s.builtWith}</h3>
     <dl>{CREDITS.map(([key, name, url]) => <div key={key}><dt>{s.credits[key]}</dt><dd><a href={url}>{name}</a></dd></div>)}</dl>
   </div>;
