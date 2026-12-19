@@ -126,3 +126,5 @@ html { scroll-padding-top: calc(var(--site-header, 104px) + 16px); }
 [data-ds-reader] { padding-bottom: 0; }
 .legal .page-header { margin-bottom: 32px; }
 .legal-date { font-size: 13px; }
+/* Prompts are prose: wrap them instead of scrolling sideways like shell commands. */
+.ds-prose .ds-code-block > pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; }

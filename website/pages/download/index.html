@@ -24,12 +24,17 @@
           <p>The Companion runs on an ESP32-S3 board with a touch display, microphone and speaker. One example is the <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?sku=33691">Waveshare ESP32-S3-Touch-AMOLED-1.75C</a>, a round 1.75-inch AMOLED board with battery in an aluminium housing; the case shown on the home page is printed for it separately.</p>
         </li>
         <li>
-          <h3>Prepare your computer</h3>
-          <p>Install Git and Node.js 24 LTS. On macOS, building Whisper for voice prompts also needs CMake and the Xcode Command Line Tools.</p>
-        </li>
-        <li>
-          <h3>Build the app</h3>
-          <p>Open Command Prompt on Windows or Terminal on macOS in the folder where you want to keep the project. Run these commands in order.</p>
+          <h3>Install the app</h3>
+          <p><strong>With your agent:</strong> paste this prompt into Codex, Kiro or another coding agent on the computer you want to use. It checks what is missing, asks before installing anything outside the project and starts the app.</p>
+          <pre tabindex="0" class="prompt" data-code-label="Prompt"><code>Set up the AI Companion desktop app on this computer.
+
+1. Ask me which folder the project should go in.
+2. Check whether Git and Node.js 24 LTS are installed. On macOS, also check for CMake and the Xcode Command Line Tools (needed to build Whisper for voice prompts). Tell me what is missing and ask before you install anything.
+3. Clone https://github.com/Tobias-Oberpaul/aic-app.git into that folder and read its README.md and AGENTS.md.
+4. In the aic-app folder, run "npm run app:setup", then "npm run app:launch".
+5. Do not flash, erase or update the Companion's firmware, and do not change settings outside the project folder without asking me.
+6. When the app window is open, tell me to connect the Companion with a USB data cable and to wait until the app shows "Connected".</code></pre>
+          <p><strong>Or yourself:</strong> Install Git and Node.js 24 LTS. On macOS, building Whisper for voice prompts also needs CMake and the Xcode Command Line Tools. Then open Command Prompt on Windows or Terminal on macOS in the folder where you want to keep the project and run these commands in order.</p>
           <pre tabindex="0" data-code-label="Terminal"><code id="setup-commands">git clone https://github.com/Tobias-Oberpaul/aic-app.git
 cd aic-app
 npm run app:setup
