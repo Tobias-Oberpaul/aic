@@ -8,3 +8,5 @@
 - [favicon.svg](favicon.svg) is the monochrome Companion mark shared by the header and browser tab. It comes from `packages/brand/favicon.svg` in the development repository.
 
 The public pages are prerendered React applications and hydrate using the generated browser bundle. Authored content is maintained under website/pages/; the React application owns documentation navigation through the DS and initializes device/setup integrations after hydration.
+
+- [tooltip.js](tooltip.js) gives every titled control an inverted tooltip (foreground colour as background) in both themes; the connection map's "Explore the system" pointer tip uses the same look. The header stays at the top while pages scroll (sticky; on the documentation page the reader already scrolls under a fixed header).

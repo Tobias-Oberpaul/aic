@@ -100,3 +100,10 @@
 .oss-card a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .oss-card a:hover { color: hsl(var(--muted-foreground)); }
 .oss-card a:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; border-radius: 2px; }
+/* Header stays at the top while the page scrolls, as on the documentation page (there the
+   reader scrolls under a fixed header). */
+[data-ds-header]:not([data-header-overlay]) { position: sticky; top: 0; background: hsl(var(--background)); }
+html { scroll-padding-top: calc(var(--site-header, 104px) + 16px); }
+/* Inverted tooltip (tooltip.js): foreground colour as background, in both themes. */
+.site-tooltip { position: fixed; top: 0; left: 0; z-index: 100; max-width: min(20rem, calc(100vw - 16px)); padding: 6px 10px; border-radius: 8px; background: hsl(var(--foreground)); color: hsl(var(--background)); font: 500 13px/1.35 var(--ds-font-sans); box-shadow: 0 4px 12px -4px #00000040; pointer-events: auto; }
+.site-tooltip[hidden] { display: none; }
