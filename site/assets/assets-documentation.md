@@ -3,7 +3,7 @@ Assets consumed by the local website or display engine.
 
 - `README.md` — Provides the local entry points and task routes.
 - `flow-map.js` — Interactive connection map: nodes, routed connections, focus on hover and the explanation card.
-- `flow-map.css` — Styles of the connection map and the overview teaser.
+- `flow-map.css` — Styles of the connection map and its overview section, on the shared design tokens.
 - `favicon.svg` — Supplies the monochrome Companion mark for the header and browser tab. Its default color follows the browser color scheme. The React app sets the theme fragment for the browser tab.
 - `preview-loader.js` — Loads the current firmware preview and displays its version.
 - `setup.css` — Compatibility placeholder; setup content uses the shared DS recipes.
