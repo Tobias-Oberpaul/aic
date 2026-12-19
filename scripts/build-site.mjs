@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import React from 'react';
 import {renderToString} from 'react-dom/server';
 import {PAGES,LANGS,SHARED_SCRIPTS,MOVED,SITE,dirOf,rootOf} from '../website/site-pages.mjs';
-import {INSTALL} from '../website/install.mjs';
+import {INSTALL,FIRMWARE} from '../website/install.mjs';
 const esc=(t)=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const require=createRequire(import.meta.url);
 const source=join(dirname(require.resolve('@tobiasoberpaul/design-system/package.json')),'styles');
@@ -36,7 +36,7 @@ const head=(page,lang,template)=>{
 for(const [page,def] of Object.entries(PAGES))for(const lang of LANGS){
  const file=def[lang],root=rootOf(file);
  // Templates write {{root}} for the way back to the site root, so one template works at any depth.
- const template=(await readFile('website/pages/'+file,'utf8')).replaceAll('{{root}}',root).replaceAll('{{installPrompt}}',esc(INSTALL[lang].prompt)).replaceAll('{{installCommands}}',esc(INSTALL[lang].commands));
+ const template=(await readFile('website/pages/'+file,'utf8')).replaceAll('{{root}}',root).replaceAll('{{installPrompt}}',esc(INSTALL[lang].prompt)).replaceAll('{{installCommands}}',esc(INSTALL[lang].commands)).replaceAll('{{firmwareCommands}}',esc(INSTALL[lang].firmwareCommands)).replace(/\{\{firmware\.(\w+)\}\}/g,(_,k)=>esc(FIRMWARE[k]??''));
  if(!template.includes(`<html lang="${lang}">`))throw new Error(`${file}: expected <html lang="${lang}">`);
  const main=template.match(/<main([^>]*)>([\s\S]*?)<\/main>/);
  if(!main)throw new Error('Missing page content: '+file);

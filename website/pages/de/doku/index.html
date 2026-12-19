@@ -15,7 +15,7 @@
   <main id="main" class="docs-layout">
     <article class="docs">
       <h1>Dokumentation</h1>
-      <p class="intro">Alles zum AI Companion: wie er sich verbindet, wie du ihn installierst und wie du ihn nutzt. Du brauchst ein ESP32-S3-Board mit Touch-Display (zum Beispiel das <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?sku=33691">Waveshare ESP32-S3-Touch-AMOLED-1.75C</a>) und einen Windows- oder macOS-Computer. Für Sprachbefehle nutzt du Codex Desktop oder Kiro.</p>
+      <p class="intro">Alles zum AI Companion: wie er sich verbindet, wie du ihn installierst und wie du ihn nutzt. Du brauchst ein ESP32-S3-Board mit Touch-Display (derzeit das <a href="https://www.waveshare.com/esp32-s3-touch-amoled-2.16.htm">Waveshare ESP32-S3-Touch-AMOLED-2.16</a>) und einen Windows- oder macOS-Computer. Für Sprachbefehle nutzt du Codex Desktop oder Kiro.</p>
       <section id="flow-map" class="flow-map" aria-label="So verbindet sich der AI Companion"><p>Für die Verbindungskarte wird JavaScript benötigt.</p></section>
       <script type="application/json" id="flow-map-data">{
  "title": "So verbindet sich der AI Companion",
@@ -721,14 +721,20 @@
         <ol class="setup-steps">
           <li>
             <h3>Hardware besorgen</h3>
-            <p>Der Companion läuft auf einem ESP32-S3-Board mit Touch-Display, Mikrofon und Lautsprecher. Ein Beispiel ist das <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?sku=33691">Waveshare ESP32-S3-Touch-AMOLED-1.75C</a>, ein rundes 1,75-Zoll-AMOLED-Board mit Akku im Aluminiumgehäuse; die Hülle von der Startseite wird dafür separat gedruckt.</p>
+            <p>Die Firmware läuft derzeit auf dem <a href="https://www.waveshare.com/esp32-s3-touch-amoled-2.16.htm">Waveshare ESP32-S3-Touch-AMOLED-2.16</a>. Die Unterstützung für das runde <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?sku=33691">ESP32-S3-Touch-AMOLED-1.75C</a>, für das die Hülle von der Startseite entworfen ist, ist in Arbeit. Andere ESP32-S3-Boards mit Touch-Display, Mikrofon und Lautsprecher lassen sich als neues Board in der Firmware ergänzen.</p>
           </li>
           <li>
             <h3>App installieren</h3>
-            <p><strong>Mit deinem Agenten:</strong> Füge diesen Prompt in Codex, Kiro oder einen anderen Coding-Agenten auf dem Computer ein, den du nutzen willst. Er prüft, was fehlt, fragt vor jeder Installation außerhalb des Projekts nach und startet die App.</p>
+            <p><strong>Mit deinem Agenten:</strong> Füge diesen Prompt in Codex, Kiro oder einen anderen Coding-Agenten auf dem Computer ein, den du nutzen willst. Er prüft, was fehlt, installiert die App und auf einem neuen Board die Firmware und fragt vor allem, was außerhalb des Projekts oder auf dem Board passiert.</p>
             <pre tabindex="0" class="prompt" data-code-label="Prompt"><code>{{installPrompt}}</code></pre>
             <p><strong>Oder selbst:</strong> Installiere Git und Node.js 24 LTS. Unter macOS braucht der Build von Whisper für Sprachbefehle außerdem CMake und die Xcode Command Line Tools. Öffne dann unter Windows die Eingabeaufforderung oder unter macOS das Terminal in dem Ordner, in dem das Projekt liegen soll, und führe diese Befehle nacheinander aus.</p>
             <pre tabindex="0" data-code-label="Terminal"><code id="setup-commands">{{installCommands}}</code></pre>
+          </li>
+          <li>
+            <h3>Firmware aufspielen (nur neue Boards)</h3>
+            <p>Ein neues Board zeigt noch die Demo des Herstellers. Der Prompt oben erledigt diesen Schritt und fragt, bevor er etwas schreibt. Selbst geht es so: Python 3 installieren, das Board per USB-Datenkabel anschließen und diese Befehle ausführen. Die Prüfsumme muss <code>{{firmware.sha256}}</code> sein. Unter Windows nimmst du <code>py</code> statt <code>python3</code> und <code>certutil -hashfile {{firmware.file}} SHA256</code> statt <code>shasum</code>.</p>
+            <pre tabindex="0" data-code-label="Terminal"><code>{{firmwareCommands}}</code></pre>
+            <p>Das schreibt Firmware {{firmware.version}} über den ganzen Speicher, auch über die Demo und gespeicherte Einstellungen. Spätere Updates kommen über die App per Bluetooth oder USB. Quellcode und Build: <a href="https://github.com/Tobias-Oberpaul/ai-companion/blob/main/docs/firmware-install-documentation.md">Anleitung zur Firmware-Installation</a>.</p>
           </li>
           <li>
             <h3>Companion verbinden</h3>

@@ -11,7 +11,7 @@ React controls the shared header and page shell. Page templates own product cont
 - Parent directory [aic-website/](../aic-website-documentation.md)
 - Group [app](app-documentation.md) — Render the website through React using the shared design-system header.
 - Group [client](client-documentation.md) — Hydrate the prerendered website with the same React component and page data.
-- Group [install](install-documentation.md) — The install prompt and commands, once per language.
+- Group [install](install-documentation.md) — The install prompt, the commands and the pinned firmware image, once per language.
 - Group [site-pages](site-pages-documentation.md) — The one list of pages, their files per language and their scripts.
 - Group [site-shell](site-shell-documentation.md) — Shared header, footer and open-source card for every page.
 - Group [site-strings](site-strings-documentation.md) — English and German texts of the shared shell.

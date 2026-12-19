@@ -15,7 +15,7 @@
   <main id="main" class="docs-layout">
     <article class="docs">
       <h1>Documentation</h1>
-      <p class="intro">Everything about the AI Companion: how it connects, how to install it and how to use it. You need an ESP32-S3 board with a touch display (for example the <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?sku=33691">Waveshare ESP32-S3-Touch-AMOLED-1.75C</a>) and a Windows or macOS computer. For voice prompts, use Codex Desktop or Kiro.</p>
+      <p class="intro">Everything about the AI Companion: how it connects, how to install it and how to use it. You need an ESP32-S3 board with a touch display (currently the <a href="https://www.waveshare.com/esp32-s3-touch-amoled-2.16.htm">Waveshare ESP32-S3-Touch-AMOLED-2.16</a>) and a Windows or macOS computer. For voice prompts, use Codex Desktop or Kiro.</p>
       <section id="flow-map" class="flow-map" aria-label="How the AI Companion connects"><p>The connection map needs JavaScript.</p></section>
       <script type="application/json" id="flow-map-data">{
  "title": "How the AI Companion connects",
@@ -721,14 +721,20 @@
         <ol class="setup-steps">
           <li>
             <h3>Get the hardware</h3>
-            <p>The Companion runs on an ESP32-S3 board with a touch display, microphone and speaker. One example is the <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?sku=33691">Waveshare ESP32-S3-Touch-AMOLED-1.75C</a>, a round 1.75-inch AMOLED board with battery in an aluminium housing; the case shown on the home page is printed for it separately.</p>
+            <p>The firmware currently runs on the <a href="https://www.waveshare.com/esp32-s3-touch-amoled-2.16.htm">Waveshare ESP32-S3-Touch-AMOLED-2.16</a>. Support for the round <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?sku=33691">ESP32-S3-Touch-AMOLED-1.75C</a>, which the case on the home page is designed for, is in development. Other ESP32-S3 boards with a touch display, microphone and speaker can be added as a new board in the firmware.</p>
           </li>
           <li>
             <h3>Install the app</h3>
-            <p><strong>With your agent:</strong> paste this prompt into Codex, Kiro or another coding agent on the computer you want to use. It checks what is missing, asks before installing anything outside the project and starts the app.</p>
+            <p><strong>With your agent:</strong> paste this prompt into Codex, Kiro or another coding agent on the computer you want to use. It checks what is missing, installs the app and, on a new board, the firmware, and asks before anything outside the project or on the board.</p>
             <pre tabindex="0" class="prompt" data-code-label="Prompt"><code>{{installPrompt}}</code></pre>
             <p><strong>Or yourself:</strong> install Git and Node.js 24 LTS. On macOS, building Whisper for voice prompts also needs CMake and the Xcode Command Line Tools. Then open Command Prompt on Windows or Terminal on macOS in the folder where you want to keep the project and run these commands in order.</p>
             <pre tabindex="0" data-code-label="Terminal"><code id="setup-commands">{{installCommands}}</code></pre>
+          </li>
+          <li>
+            <h3>Install the firmware (new boards only)</h3>
+            <p>A new board still runs the manufacturer's demo. The agent prompt above handles this step and asks before it writes anything. To do it yourself, install Python 3, connect the board with a USB data cable and run these commands. The checksum must be <code>{{firmware.sha256}}</code>. On Windows use <code>py</code> instead of <code>python3</code> and <code>certutil -hashfile {{firmware.file}} SHA256</code> instead of <code>shasum</code>.</p>
+            <pre tabindex="0" data-code-label="Terminal"><code>{{firmwareCommands}}</code></pre>
+            <p>This writes firmware {{firmware.version}} over the whole flash, including the demo and any settings. Later updates come through the app over Bluetooth or USB. Source and build: <a href="https://github.com/Tobias-Oberpaul/ai-companion/blob/main/docs/firmware-install-documentation.md">firmware install guide</a>.</p>
           </li>
           <li>
             <h3>Connect your Companion</h3>
