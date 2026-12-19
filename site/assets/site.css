@@ -13,6 +13,16 @@
 .demo-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; padding: 0 clamp(1rem, 3vw, 2rem) 1.25rem; color: var(--aic-muted); font-size: .875rem; }
 #case-instructions { flex-basis: 100%; }
 #case-states:not([hidden]) { display: flex; flex-wrap: wrap; gap: .25rem; }
+#case-shell:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; flex-basis: 100%; }
+#case-colors { display: flex; flex-wrap: wrap; }
+.case-swatch { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.case-swatch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.case-swatch span { width: 24px; height: 24px; border-radius: 50%; background: var(--swatch); box-shadow: inset 0 0 0 1px hsl(var(--foreground) / .18); }
+.case-swatch input:checked + span { outline: 2px solid hsl(var(--foreground)); outline-offset: 3px; }
+.case-swatch input:focus-visible + span { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+.case-swatch:hover span { transform: scale(1.08); }
+#case-shell .ds-segmented-control { height: 44px; }
+#case-shell .ds-segmented-control > label > span { height: 42px; }
 .flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:43rem;}
 .facts { margin: .85rem 0 0; }
 .facts div { display: grid; grid-template-columns: minmax(115px, 1fr) 2fr; gap: .8rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
