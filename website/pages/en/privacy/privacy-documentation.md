@@ -4,6 +4,6 @@ English privacy policy template; the German Datenschutzerklärung (de/datenschut
 <!-- resource-bound:index:start -->
 ## Navigation
 
-- Parent directory [pages/](../pages-documentation.md)
+- Parent directory [en/](../en-documentation.md)
 - Group [index](index-documentation.md) — English privacy policy template; the German Datenschutzerklärung (de/datenschutz) is authoritative.
 <!-- resource-bound:index:end -->

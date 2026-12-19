@@ -41,3 +41,6 @@ if (document.documentElement.lang === 'de') {
     }
   }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
 }
+
+// Remember the language of the last page read; the site root (index.html) opens it next time.
+try { localStorage.setItem('aic-lang', document.documentElement.lang === 'de' ? 'de' : 'en'); } catch { /* storage blocked */ }

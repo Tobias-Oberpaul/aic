@@ -1,9 +1,9 @@
 # privacy
-Generated page; built by npm run build:site from the template of the same path under website/pages. Do not edit by hand.
+Generated forwarding page from a former English address (MOVED in website/site-pages.mjs).
 
 <!-- resource-bound:index:start -->
 ## Navigation
 
 - Parent directory [site/](../site-documentation.md)
-- Group [index](index-documentation.md) — Generated page; built by npm run build:site from the template of the same path under website/pages. Do not edit by hand.
+- Group [index](index-documentation.md) — Generated forwarding page from a former English address (MOVED in website/site-pages.mjs).
 <!-- resource-bound:index:end -->

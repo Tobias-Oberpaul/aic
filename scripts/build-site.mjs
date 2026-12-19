@@ -30,7 +30,7 @@ const head=(page,lang,template)=>{
  const url=SITE+dirOf(PAGES[page][lang]);
  const title=template.match(/<title>([^<]*)<\/title>/)?.[1]??'AI Companion';
  const description=template.match(/<meta name="description" content="([^"]*)"/)?.[1]??'';
- const alternates=LANGS.map(l=>`<link rel="alternate" hreflang="${l}" href="${SITE+dirOf(PAGES[page][l])}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${SITE+dirOf(PAGES[page].en)}">`;
+ const alternates=LANGS.map(l=>`<link rel="alternate" hreflang="${l}" href="${SITE+dirOf(PAGES[page][l])}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${page==='home'?SITE:SITE+dirOf(PAGES[page].en)}">`;
  return `<link rel="canonical" href="${url}">${alternates}<meta property="og:type" content="website"><meta property="og:site_name" content="AI Companion"><meta property="og:locale" content="${LOCALE[lang]}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">`;
 };
 for(const [page,def] of Object.entries(PAGES))for(const lang of LANGS){
@@ -51,10 +51,33 @@ for(const [page,def] of Object.entries(PAGES))for(const lang of LANGS){
  await mkdir('site/'+dirOf(file),{recursive:true});
  await writeFile('site/'+file,html);
 }
-// Former addresses: a small page that forwards to the new one (GitHub Pages has no redirects).
-for(const [file,target] of Object.entries(MOVED)){
+// Former addresses: a small page that forwards to the new one (GitHub Pages has no
+// redirects). Script first so an anchor of the old address survives; meta refresh as fallback.
+const forward=(file,target,lang)=>{
  const to=rootOf(file)+target;
+ return `<!doctype html>\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<link rel="canonical" href="${SITE+target}">\n<script>location.replace(${JSON.stringify(to)}+(location.hash&&!${JSON.stringify(to)}.includes('#')?location.hash:''))</script>\n<meta http-equiv="refresh" content="0; url=${to}">\n<title>AI Companion</title>\n</head>\n<body>\n<p><a href="${to}">${SITE+target}</a></p>\n</body>\n</html>\n`;
+};
+for(const [file,target] of Object.entries(MOVED)){
  await mkdir('site/'+dirOf(file),{recursive:true});
- await writeFile('site/'+file,`<!doctype html>\n<html lang="${file.startsWith('de/')||/impressum|datenschutz/.test(file)?'de':'en'}">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=${to}">\n<link rel="canonical" href="${SITE+target}">\n<title>AI Companion</title>\n</head>\n<body>\n<p><a href="${to}">${SITE+target}</a></p>\n</body>\n</html>\n`);
+ await writeFile('site/'+file,forward(file,target,target.startsWith('de/')?'de':'en'));
 }
+// Site root: the visitor's language (saved by site-locale.js on every page, else the browser's).
+await writeFile('site/index.html',`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Companion</title>
+<meta name="description" content="AI Companion connects you to your coding agent.">
+<link rel="canonical" href="${SITE}en/">
+${LANGS.map(l=>`<link rel="alternate" hreflang="${l}" href="${SITE+dirOf(PAGES.home[l])}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${SITE}">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script>(()=>{let l;try{l=localStorage.getItem('aic-lang')}catch{}if(l!=='de'&&l!=='en')l=(navigator.languages||[navigator.language||'']).some(x=>/^de\\b/i.test(x))?'de':'en';location.replace(l+'/'+location.hash)})()</script>
+</head>
+<body>
+<p><a href="en/" hreflang="en">English</a> · <a href="de/" hreflang="de" lang="de">Deutsch</a></p>
+</body>
+</html>
+`);
 console.log('Prerendered and hydrated React website built in site/.');
