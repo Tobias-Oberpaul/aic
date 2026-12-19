@@ -32,6 +32,7 @@
 .case-picker[data-open]::before { content: ""; position: absolute; inset: auto 0 0; height: calc((var(--n) + 1) * 100% + var(--n) * .25rem); }
 #case-states .ds-button { min-width: 7.5rem; }
 @media (prefers-reduced-motion: reduce) { .case-picker > * { transition: none; } }
+:root[data-reduced-motion="true"] .case-picker > * { transition: none; }
 #case-states .ds-button[aria-pressed="true"] { background: hsl(var(--secondary)); }
 .case-swatch { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid hsl(var(--input)); border-radius: calc(var(--radius) - 2px); background: hsl(var(--background)); cursor: pointer; }
 .case-swatch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }

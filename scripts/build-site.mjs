@@ -14,7 +14,7 @@ const compiled=await build({entryPoints:['website/app.jsx'],bundle:true,platform
 const module={exports:{}};new Function('module','exports','require',compiled.outputFiles[0].text)(module,module.exports,require);
 const {App}=module.exports;
 await build({entryPoints:['website/client.jsx'],outfile:'site/assets/react-site.js',bundle:true,format:'esm',jsx:'automatic',minify:true,define:{'process.env.NODE_ENV':'"production"'}});
-const routes=[['index.html','Overview','assets/preview-loader.js?v=2'],['doku/index.html','Documentation','../assets/flow-map.js?v=6'],['download/index.html','Setup','../assets/app-window.js?v=1']];
+const routes=[['index.html','Overview','assets/preview-loader.js?v=2'],['doku/index.html','Documentation','../assets/flow-map.js?v=7'],['download/index.html','Setup','../assets/app-window.js?v=1']];
 for(const [file,current,script] of routes){
  const template=await readFile('website/pages/'+file,'utf8');
  const base=file.includes('/')?'../':'./';
