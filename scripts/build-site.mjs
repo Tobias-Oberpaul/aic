@@ -30,7 +30,7 @@ const social=(file,template)=>{
  return `<link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Companion"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">`;
 };
 const TIP='assets/tooltip.js?v=1';
-const routes=[['index.html','Overview',['assets/preview-loader.js?v=2',TIP]],['doku/index.html','Documentation',['../assets/flow-map.js?v=8','../'+TIP]],['download/index.html','Setup',['../assets/app-window.js?v=3','../'+TIP]]];
+const routes=[['index.html','Overview',['assets/preview-loader.js?v=2',TIP]],['doku/index.html','Documentation',['../assets/flow-map.js?v=8','../'+TIP]],['download/index.html','Setup',['../assets/app-window.js?v=3','../'+TIP]],['impressum/index.html','Impressum',['../'+TIP]],['datenschutz/index.html','Datenschutz',['../'+TIP]]];
 for(const [file,current,script] of routes){
  const template=await readFile('website/pages/'+file,'utf8');
  const base=file.includes('/')?'../':'./';
@@ -44,6 +44,7 @@ for(const [file,current,script] of routes){
  const state=JSON.stringify(data).replace(/</g,'\\u003c');
  const markup=renderToString(React.createElement(App,data));
  const html=template.replace('<head>','<head><script>'+themeInitializationScript+'</script>').replace(/assets\/site\.css\?v=\d+/,'assets/site.bundle.css?v='+cssVersion).replace('</title>','</title>'+social(file,template)).replace(/<body([^>]*)>[\s\S]*?<\/body>/,(_,attributes)=>'<body'+attributes+'><div id="root" class="ds-site-root">'+markup+'</div><script type="application/json" id="site-data">'+state+'</script><script type="module" src="'+base+'assets/react-site.js"></script></body>');
+ await mkdir('site/'+file.replace(/[^/]*$/,''),{recursive:true});
  await writeFile('site/'+file,html);
 }
 console.log('Prerendered and hydrated React website built in site/.');

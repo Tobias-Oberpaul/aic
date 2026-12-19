@@ -41,6 +41,8 @@ export function App({base,current,content,mainClass,footer,scripts,sections=[]})
  // placed under the button when it opens.
  const sources=[['App','aic-app','https://github.com/Tobias-Oberpaul/aic-app'],['Website','aic','https://github.com/Tobias-Oberpaul/aic'],['Design system','design-system','https://github.com/Tobias-Oberpaul/design-system']];
  const credits=[['Speech recognition','whisper.cpp (MIT)','https://github.com/ggml-org/whisper.cpp'],['Firmware','ESP-IDF (Apache 2.0)','https://github.com/espressif/esp-idf'],['Display','LVGL (MIT)','https://github.com/lvgl/lvgl']];
+ // Site footer on every page: copyright and the legal pages (German law: Impressum, Datenschutz).
+ const legal=<footer className="site-footer"><span>© 2026 Tobias Oberpaul</span><nav aria-label="Legal"><a href={base+'impressum/'} aria-current={current==='Impressum'?'page':undefined} lang="de">Impressum</a><a href={base+'datenschutz/'} aria-current={current==='Datenschutz'?'page':undefined} lang="de">Datenschutz</a><a href="https://github.com/Tobias-Oberpaul/aic">GitHub</a></nav></footer>;
  const links=[['Overview',base],['Documentation',base+'doku/'],['Setup',base+'download/']];
  return <><a className="skip" href="#main">Skip to content</a>
   <ProductHeader headerRef={header} overlay={documentation} className="top ds-website-header" navigationLabel="Main navigation" onThemeChange={setTheme}
@@ -50,8 +52,8 @@ export function App({base,current,content,mainClass,footer,scripts,sections=[]})
    />
   <>{documentation?<main id="main" className="documentation" data-ds-reader="" ref={root}>
     <DocumentationToc sections={sections} root={root} article={article} header={header}/>
-    <article ref={article} className="ds-prose"><div dangerouslySetInnerHTML={pageContent}/>{footer&&<footer className="ds-footer" dangerouslySetInnerHTML={{__html:footer}}/>}</article>
-   </main>:<><main id="main" ref={article} className={mainClass||undefined} dangerouslySetInnerHTML={pageContent}/>{footer&&<footer className="ds-footer wrap" dangerouslySetInnerHTML={{__html:footer}}/>}</>}
+    <article ref={article} className="ds-prose"><div dangerouslySetInnerHTML={pageContent}/>{legal}</article>
+   </main>:<><main id="main" ref={article} className={mainClass||undefined} dangerouslySetInnerHTML={pageContent}/>{legal}</>}
   </>{controls}
   <div id="open-source" className="oss-card" popover="auto" role="dialog" aria-labelledby="open-source-title">
    <h2 id="open-source-title">Open Source</h2>

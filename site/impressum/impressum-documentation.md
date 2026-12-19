@@ -1,0 +1,9 @@
+# impressum
+Generated impressum page.
+
+<!-- resource-bound:index:start -->
+## Navigation
+
+- Parent directory [site/](../site-documentation.md)
+- Group [index](index-documentation.md) — Generated impressum page.
+<!-- resource-bound:index:end -->
