@@ -668,6 +668,9 @@ video {
   margin-top: 0.25rem;
   margin-bottom: 0.25rem;
 }
+.ml-2 {
+  margin-left: 0.5rem;
+}
 .ml-auto {
   margin-left: auto;
 }
@@ -938,6 +941,11 @@ video {
   margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));
   margin-bottom: calc(0.375rem * var(--tw-space-y-reverse));
 }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.5rem * var(--tw-space-y-reverse));
+}
 .justify-self-start {
   justify-self: start;
 }
@@ -1044,6 +1052,9 @@ video {
 }
 .bg-face {
   background-color: var(--face-accent);
+}
+.bg-foreground {
+  background-color: hsl(var(--foreground));
 }
 .bg-muted {
   background-color: hsl(var(--muted));
@@ -1230,6 +1241,9 @@ video {
 }
 .tracking-widest {
   letter-spacing: 0.1em;
+}
+.text-background {
+  color: hsl(var(--background));
 }
 .text-destructive {
   color: hsl(var(--destructive));

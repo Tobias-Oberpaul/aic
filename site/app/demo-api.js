@@ -70,6 +70,7 @@
     updateFirmware: nothing,
     checkReleases: () => ok(state),
     installFirmwareUpdate: nothing,
+    installAppUpdate: nothing,
   };
 
   // Theme: the website's choice (data-theme on the parent page), kept in sync.
