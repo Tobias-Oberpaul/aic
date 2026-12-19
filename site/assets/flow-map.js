@@ -198,7 +198,9 @@ function build() {
   const opener = el('button', { type: 'button', class: 'fm-opener', 'aria-label': data.explore });
   const controls = el('div', { class: 'fm-controls' }, el('div', { class: 'fm-controls-start' }, play, stepTitle), el('div', { class: 'fm-controls-end' }, prev, next));
   const scroller = el('div', { class: 'fm-scroller' }, el('div', { class: 'fm-stage' }, canvas));
-  const frame = el('div', { class: 'fm-frame is-tour' }, scroller, opener, tip, controls, close, card);
+  const bar = el('div', { class: 'fm-bar' }, el('p', { class: 'fm-bar-title', text: data.title }),
+    el('ul', { class: 'fm-legend' }, ...data.legend.map((l) => el('li', { class: `fm-legend--${l.tone}`, text: l.label }))), close);
+  const frame = el('div', { class: 'fm-frame is-tour' }, bar, scroller, opener, tip, controls, card);
   const legend = el('ul', { class: 'fm-legend' }, ...data.legend.map((l) => el('li', { class: `fm-legend--${l.tone}`, text: l.label })));
   host.replaceChildren(legend, frame);
   const stage = scroller.firstChild;
@@ -252,7 +254,8 @@ function build() {
       stage.style.height = `${Math.round(Math.min(data.height * fitScale(), Math.max(320, innerHeight * TOUR_HEIGHT)))}px`;
       view(target(steps[step]));
     } else {
-      const k = Math.max(MIN_SCALE, Math.min(1, fitScale()));
+      // full screen: the whole map fits the window (below MIN_SCALE it scrolls)
+      const k = Math.max(MIN_SCALE, Math.min(1, (scroller.clientWidth - 48) / data.width, (scroller.clientHeight - 48) / data.height));
       stage.style.width = `${data.width * k}px`;
       stage.style.height = `${data.height * k}px`;
       canvas.style.transform = `scale(${k})`;
@@ -262,6 +265,10 @@ function build() {
   const explore = () => {
     mode = 'explore';
     frame.classList.replace('is-tour', 'is-explore');
+    frame.setAttribute('role', 'dialog');
+    frame.setAttribute('aria-modal', 'true');
+    frame.setAttribute('aria-label', data.title);
+    document.documentElement.classList.add('fm-fullscreen');
     clear();
     layout();
     close.focus();
@@ -270,6 +277,8 @@ function build() {
     mode = 'tour';
     pinned = null;
     frame.classList.replace('is-explore', 'is-tour');
+    for (const a of ['role', 'aria-modal', 'aria-label']) frame.removeAttribute(a);
+    document.documentElement.classList.remove('fm-fullscreen');
     scroller.scrollLeft = 0;
     layout();
     goTo(step);
@@ -285,6 +294,14 @@ function build() {
   });
   frame.addEventListener('pointerleave', () => tip.classList.remove('is-on'));
   frame.addEventListener('keydown', (ev) => {
+    if (mode === 'explore' && ev.key === 'Tab') {
+      // keep focus in the full-screen map
+      const items = [close, ...canvas.querySelectorAll('button')];
+      const i = items.indexOf(document.activeElement);
+      if (ev.shiftKey && i <= 0) { ev.preventDefault(); items[items.length - 1].focus(); }
+      else if (!ev.shiftKey && i === items.length - 1) { ev.preventDefault(); items[0].focus(); }
+      return;
+    }
     if (ev.key !== 'Escape') return;
     if (mode === 'explore' && pinned) { pinned = null; clear(); } else if (mode === 'explore') tour();
   });

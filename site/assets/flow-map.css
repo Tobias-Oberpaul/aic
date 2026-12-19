@@ -113,6 +113,16 @@ button.fm-group { cursor: pointer; }
 .fm-ring circle { fill: none; stroke-width: 2.25; vector-effect: non-scaling-stroke; }
 .fm-ring-track { stroke: transparent; }
 .fm-ring-bar { stroke: var(--fm-accent); stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; }
-.fm-close { position: absolute; top: .75rem; right: .75rem; z-index: 3; gap: .35rem; background: hsl(var(--background) / .9); }
+.fm-close { margin-left: auto; gap: .35rem; }
+.fm-bar { display: none; }
+/* explore: full screen over the page */
+.fm-fullscreen, .fm-fullscreen body { overflow: hidden; }
+.fm-frame.is-explore { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-rows: auto minmax(0, 1fr); border: 0; border-radius: 0; }
+.fm-frame.is-explore .fm-bar { display: flex; align-items: center; gap: 1.5rem; padding: .75rem var(--page-gutter, 1.25rem); border-bottom: 1px solid hsl(var(--border)); }
+.fm-bar-title { margin: 0; font-weight: 600; }
+.fm-frame.is-explore .fm-scroller { display: grid; overflow: auto; }
+.fm-frame.is-explore .fm-stage { margin: auto; }
+.fm-frame.is-explore .fm-card { position: fixed; right: 1.25rem; bottom: 1.25rem; }
+@media (max-width: 640px) { .fm-bar .fm-legend { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fm-canvas { transition: none; } }
 @media (max-width: 767px) { .fm-step { font-size: .8125rem; } }
