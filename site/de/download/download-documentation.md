@@ -1,9 +1,9 @@
 # download
-Generated page; built by npm run build:site from the template of the same path under website/pages. Do not edit by hand.
+Generated forwarding page from the former setup page to the documentation install section (MOVED in website/site-pages.mjs).
 
 <!-- resource-bound:index:start -->
 ## Navigation
 
 - Parent directory [de/](../de-documentation.md)
-- Group [index](index-documentation.md) — Generated page; built by npm run build:site from the template of the same path under website/pages. Do not edit by hand.
+- Group [index](index-documentation.md) — Generated forwarding page to the documentation install section.
 <!-- resource-bound:index:end -->

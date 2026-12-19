@@ -7,6 +7,8 @@ import {createHash} from 'node:crypto';
 import React from 'react';
 import {renderToString} from 'react-dom/server';
 import {PAGES,LANGS,SHARED_SCRIPTS,MOVED,SITE,dirOf,rootOf} from '../website/site-pages.mjs';
+import {INSTALL} from '../website/install.mjs';
+const esc=(t)=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const require=createRequire(import.meta.url);
 const source=join(dirname(require.resolve('@tobiasoberpaul/design-system/package.json')),'styles');
 await mkdir('site/assets/design-system',{recursive:true});
@@ -34,7 +36,7 @@ const head=(page,lang,template)=>{
 for(const [page,def] of Object.entries(PAGES))for(const lang of LANGS){
  const file=def[lang],root=rootOf(file);
  // Templates write {{root}} for the way back to the site root, so one template works at any depth.
- const template=(await readFile('website/pages/'+file,'utf8')).replaceAll('{{root}}',root);
+ const template=(await readFile('website/pages/'+file,'utf8')).replaceAll('{{root}}',root).replaceAll('{{installPrompt}}',esc(INSTALL[lang].prompt)).replaceAll('{{installCommands}}',esc(INSTALL[lang].commands));
  if(!template.includes(`<html lang="${lang}">`))throw new Error(`${file}: expected <html lang="${lang}">`);
  const main=template.match(/<main([^>]*)>([\s\S]*?)<\/main>/);
  if(!main)throw new Error('Missing page content: '+file);
@@ -53,6 +55,6 @@ for(const [page,def] of Object.entries(PAGES))for(const lang of LANGS){
 for(const [file,target] of Object.entries(MOVED)){
  const to=rootOf(file)+target;
  await mkdir('site/'+dirOf(file),{recursive:true});
- await writeFile('site/'+file,`<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=${to}">\n<link rel="canonical" href="${SITE+target}">\n<title>AI Companion</title>\n</head>\n<body>\n<p><a href="${to}">${SITE+target}</a></p>\n</body>\n</html>\n`);
+ await writeFile('site/'+file,`<!doctype html>\n<html lang="${file.startsWith('de/')||/impressum|datenschutz/.test(file)?'de':'en'}">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=${to}">\n<link rel="canonical" href="${SITE+target}">\n<title>AI Companion</title>\n</head>\n<body>\n<p><a href="${to}">${SITE+target}</a></p>\n</body>\n</html>\n`);
 }
 console.log('Prerendered and hydrated React website built in site/.');

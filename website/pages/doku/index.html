@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Set up AI Companion, connect it to your computer and send your first voice prompt.">
-  <title>Quickstart · AI Companion</title>
+  <title>Documentation · AI Companion</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="{{root}}assets/favicon.svg">
   <link rel="stylesheet" href="{{root}}assets/site.css?v=16">
   <link rel="stylesheet" href="{{root}}assets/flow-map.css?v=9">
@@ -14,8 +14,8 @@
 
   <main id="main" class="docs-layout">
     <article class="docs">
-      <h1>Quickstart</h1>
-      <p class="intro">You need a Companion, an ESP32-S3 board with a touch display (for example the <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?sku=33691">Waveshare ESP32-S3-Touch-AMOLED-1.75C</a>), and a Windows or macOS computer with Node.js 24 LTS. For voice prompts, use Codex Desktop or Kiro.</p>
+      <h1>Documentation</h1>
+      <p class="intro">Everything about the AI Companion: how it connects, how to install it and how to use it. You need an ESP32-S3 board with a touch display (for example the <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?sku=33691">Waveshare ESP32-S3-Touch-AMOLED-1.75C</a>) and a Windows or macOS computer. For voice prompts, use Codex Desktop or Kiro.</p>
       <section id="flow-map" class="flow-map" aria-label="How the AI Companion connects"><p>The connection map needs JavaScript.</p></section>
       <script type="application/json" id="flow-map-data">{
  "title": "How the AI Companion connects",
@@ -716,12 +716,25 @@
   }
  ]
 }</script>
-      <section id="einrichtung">
-        <h2>Set up</h2>
-        <ol>
-          <li>Paste the setup prompt from <a href="{{root}}download/">Setup</a> into your coding agent, or run the commands there yourself, to clone and launch the app. On macOS, building Whisper requires CMake and the Xcode Command Line Tools. Once setup is complete, you can also use the <strong>AI Companion App</strong> shortcut.</li>
-          <li>Connect your Companion with a USB data cable. If needed, choose <strong>USB only</strong> under <strong>Settings → Connection</strong>.</li>
-          <li>Open <strong>Agents → Voice commands</strong> and download the <strong>large-v3</strong> model if needed. The one-time download is 3.1 GB. Transcription runs on your computer. Earlier app versions put these controls under <strong>Voice &amp; Connection</strong>.</li>
+      <section id="install">
+        <h2>Install</h2>
+        <ol class="setup-steps">
+          <li>
+            <h3>Get the hardware</h3>
+            <p>The Companion runs on an ESP32-S3 board with a touch display, microphone and speaker. One example is the <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?sku=33691">Waveshare ESP32-S3-Touch-AMOLED-1.75C</a>, a round 1.75-inch AMOLED board with battery in an aluminium housing; the case shown on the home page is printed for it separately.</p>
+          </li>
+          <li>
+            <h3>Install the app</h3>
+            <p><strong>With your agent:</strong> paste this prompt into Codex, Kiro or another coding agent on the computer you want to use. It checks what is missing, asks before installing anything outside the project and starts the app.</p>
+            <pre tabindex="0" class="prompt" data-code-label="Prompt"><code>{{installPrompt}}</code></pre>
+            <p><strong>Or yourself:</strong> install Git and Node.js 24 LTS. On macOS, building Whisper for voice prompts also needs CMake and the Xcode Command Line Tools. Then open Command Prompt on Windows or Terminal on macOS in the folder where you want to keep the project and run these commands in order.</p>
+            <pre tabindex="0" data-code-label="Terminal"><code id="setup-commands">{{installCommands}}</code></pre>
+          </li>
+          <li>
+            <h3>Connect your Companion</h3>
+            <p>Plug in the Companion with a USB data cable. When the app shows <strong>Connected</strong>, you are ready. If needed, choose <strong>USB only</strong> under <strong>Settings → Connection</strong>. To use Bluetooth instead, see <a href="#bluetooth">Pair over Bluetooth</a>.</p>
+            <p>Later, open <strong>AI Companion App</strong> from the desktop shortcut on Windows or from <strong>Applications</strong> on macOS. Launch at login is under Settings.</p>
+          </li>
         </ol>
       </section>
       <section id="app" class="app-demo">
@@ -734,6 +747,7 @@
       <section id="sprechen">
         <h2>Send a voice prompt</h2>
         <ol>
+          <li>In the app, open <strong>Agents → Voice commands</strong> and download the <strong>large-v3</strong> model if needed. The one-time download is 3.1 GB; transcription runs on your computer.</li>
           <li>Send a message in the Codex Desktop or Kiro chat you want to use. If multiple chats are available, you can choose one as your voice target in the Companion app.</li>
           <li>Wait until the app shows that the chat is connected.</li>
           <li>Hold the middle button, speak your request and release the button. Open the same chat to see your message and the reply.</li>

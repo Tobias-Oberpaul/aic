@@ -1,11 +1,9 @@
 # download
-Git-based app setup instructions for Windows and macOS.
-
-- `README.md` — Provides the local entry points and task routes.
+Generated forwarding page from the former setup page to the documentation install section (MOVED in website/site-pages.mjs).
 
 <!-- resource-bound:index:start -->
 ## Navigation
 
 - Parent directory [site/](../site-documentation.md)
-- Group [index](index-documentation.md) — Shows platform setup prerequisites and copyable Git commands.
+- Group [index](index-documentation.md) — Generated forwarding page to the documentation install section.
 <!-- resource-bound:index:end -->

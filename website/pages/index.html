@@ -17,7 +17,21 @@
         <p class="ds-eyebrow">AI Companion</p>
         <h1 id="headline">Your connection to your agent.</h1>
         <p class="intro">Your Companion lets you know when Codex or Kiro finishes a task. Hold the button and speak your follow-up. It goes to the same chat you use on your computer.</p>
-        <div class="ds-actions"><a class="ds-button ds-button--default ds-button--size-default" href="{{root}}download/">Set up the app</a><a class="ds-button ds-button--outline ds-button--size-default" href="{{root}}doku/">Read the quickstart</a></div>
+        <div class="install-box" data-copy-prompt="Copy the prompt" data-copy-commands="Copy the commands" data-copied="Copied">
+          <div class="install-box-bar">
+            <div class="install-mode" role="radiogroup" aria-label="Install">
+              <label><input type="radio" name="install-mode" value="prompt" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg>Prompt</span></label>
+              <label><input type="radio" name="install-mode" value="commands"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg>Terminal</span></label>
+            </div>
+            <code class="install-line" data-for="prompt">Install AI Companion with your agent</code>
+            <code class="install-line" data-for="commands" hidden>git clone … aic-app && npm run app:setup</code>
+            <button type="button" class="ds-button ds-button--ghost ds-button--size-icon install-copy" aria-label="Copy the prompt" title="Copy the prompt"><svg class="ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16V4a2 2 0 0 1 2-2h12"/></svg><svg class="ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+            <span class="sr-only" role="status" aria-live="polite"></span>
+          </div>
+          <p class="install-note">Works with Codex, Kiro and other coding agents. <a href="{{root}}doku/#install">See what it does</a> · <a href="{{root}}doku/">Read the documentation</a></p>
+          <template data-install="prompt">{{installPrompt}}</template>
+          <template data-install="commands">{{installCommands}}</template>
+        </div>
         <ol class="flow-grid ds-principles" aria-label="How it works">
           <li><h2>Connect</h2><p>Open the app and connect your Companion over Bluetooth or USB.</p></li>
           <li><h2>Get notified</h2><p>Your Companion shows when the reply is ready.</p></li>

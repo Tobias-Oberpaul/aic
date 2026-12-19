@@ -3,7 +3,7 @@
 .home { min-height: 100svh; }
 .home main { display: grid; }
 .hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.hero-copy { align-self: center; padding-block: clamp(1rem, 4svh, 3rem); padding-inline: var(--page-gutter) clamp(1.5rem, 4vw, 5rem); }
+.hero-copy { min-width: 0; align-self: center; padding-block: clamp(1rem, 4svh, 3rem); padding-inline: var(--page-gutter) clamp(1.5rem, 4vw, 5rem); }
 .demo { position: relative; min-width: 0; min-height: 420px; border-inline-start: 1px solid var(--line); }
 .device-scene { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
 .device-scene p, .device-scene noscript { z-index: 1; padding: 1rem; }
@@ -128,3 +128,22 @@ html { scroll-padding-top: calc(var(--site-header, 104px) + 16px); }
 .legal-date { font-size: 13px; }
 /* Prompts are prose: wrap them instead of scrolling sideways like shell commands. */
 .ds-prose .ds-code-block > pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Home install box: mode switch, one line of what gets copied, copy button. */
+.install-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; width: 100%; max-width: 36rem; min-width: 0; margin-top: 28px; }
+.install-box-bar { min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 3px; border: 1px solid hsl(var(--border)); border-radius: 10px; background: hsl(var(--background)); }
+.install-mode { display: flex; flex: none; gap: 2px; padding: 2px; border-radius: 7px; background: hsl(var(--secondary)); }
+.install-mode label { position: relative; cursor: pointer; }
+.install-mode input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.install-mode span { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 5px; color: hsl(var(--foreground) / .8); font: 500 13px/1 var(--ds-font-sans); }
+.install-mode svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.install-mode input:checked + span { background: hsl(var(--background)); color: hsl(var(--foreground)); box-shadow: 0 1px 2px #0000001a; }
+.install-mode input:focus-visible + span { outline: 2px solid hsl(var(--ring)); outline-offset: 1px; }
+.install-line { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: hsl(var(--foreground)); font: 400 13px/1.4 var(--ds-font-mono); }
+.install-line[hidden] { display: none; }
+.install-copy { flex: none; width: 36px; height: 36px; }
+.install-copy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.install-copy .ic-done, .install-copy.is-done .ic-copy { display: none; }
+.install-copy.is-done .ic-done { display: block; }
+.install-note { margin: 0; color: hsl(var(--muted-foreground)); font-size: 13px; }
+.install-note a { color: hsl(var(--foreground)); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) { .install-mode span { padding: 0 8px; } .install-line { font-size: 12px; } }
