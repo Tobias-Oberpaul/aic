@@ -187,7 +187,7 @@ function build() {
   };
   const steps = data.tour;
   const ring = svg('svg', { class: 'fm-ring', viewBox: '0 0 36 36', 'aria-hidden': 'true' });
-  ring.append(svg('circle', { cx: '18', cy: '18', r: '16', class: 'fm-ring-track' }), svg('circle', { cx: '18', cy: '18', r: '16', class: 'fm-ring-bar', pathLength: '100' }));
+  ring.append(svg('circle', { cx: '18', cy: '18', r: '16', class: 'fm-ring-track' }), svg('circle', { cx: '18', cy: '18', r: '16', class: 'fm-ring-bar', pathLength: '100', transform: 'rotate(-90 18 18)' }));
   const play = button('fm-play', data.pause, 'pause');
   play.prepend(ring);
   const stepTitle = el('p', { class: 'fm-step', 'aria-live': 'polite' });
@@ -207,8 +207,11 @@ function build() {
   const view = (box) => {
     const W = scroller.clientWidth, H = stage.clientHeight;
     const k = Math.min(W / (box.w + 2 * PAD), H / (box.h + 2 * PAD), fitScale() * MAX_ZOOM);
-    const x = Math.min(0, Math.max(W - data.width * k, W / 2 - (box.x + box.w / 2) * k));
-    const y = Math.min(0, Math.max(H - data.height * k, H / 2 - (box.y + box.h / 2) * k));
+    // centred on the part; the map edge never comes into view unless the whole map is smaller
+    const axis = (size, view, centre) => (size * k <= view ? (view - size * k) / 2
+      : Math.min(0, Math.max(view - size * k, view / 2 - centre * k)));
+    const x = axis(data.width, W, box.x + box.w / 2);
+    const y = axis(data.height, H, box.y + box.h / 2);
     canvas.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
   };
   const whole = { x: 0, y: 0, w: data.width, h: data.height };
