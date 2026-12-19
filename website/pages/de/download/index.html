@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Installiere die AI Companion App unter Windows oder macOS. Sie verbindet deinen Companion mit deinen Agenten und ändert seine Einstellungen.">
+  <title>Einrichtung · AI Companion</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{root}}assets/favicon.svg">
+  <link rel="stylesheet" href="{{root}}assets/site.css?v=16">
+</head>
+<body>
+  <main id="main" class="ds-content-page ds-prose setup">
+    <header class="page-header">
+      <p class="page-header-eyebrow">Einrichtung</p>
+      <h1>AI Companion einrichten</h1>
+      <p class="page-header-description">Die AI Companion App läuft auf deinem Computer. Sie verbindet deinen Companion per Bluetooth oder USB, koppelt ihn an deine Agenten und ändert seine Einstellungen. Installiere sie einmal auf jedem Computer, den du nutzen willst.</p>
+    </header>
+    <section aria-labelledby="install-heading">
+      <h2 id="install-heading">Installieren</h2>
+      <ol class="setup-steps">
+        <li>
+          <h3>Computer vorbereiten</h3>
+          <p>Installiere Git und Node.js 24 LTS. Unter macOS braucht der Build von Whisper für Sprachbefehle außerdem CMake und die Xcode Command Line Tools.</p>
+        </li>
+        <li>
+          <h3>App bauen</h3>
+          <p>Öffne unter Windows die Eingabeaufforderung oder unter macOS das Terminal in dem Ordner, in dem das Projekt liegen soll. Führe diese Befehle nacheinander aus.</p>
+          <pre tabindex="0" data-code-label="Terminal"><code id="setup-commands">git clone https://github.com/Tobias-Oberpaul/aic-app.git
+cd aic-app
+npm run app:setup
+npm run app:launch</code></pre>
+        </li>
+        <li>
+          <h3>Companion verbinden</h3>
+          <p>Schließe den Companion mit einem USB-Datenkabel an. Sobald die App <strong>Connected</strong> zeigt, bist du startklar. Für Bluetooth folge <a href="{{root}}de/doku/#bluetooth">Per Bluetooth koppeln</a> im Schnellstart.</p>
+          <p>Später öffnest du die <strong>AI Companion App</strong> über die Desktop-Verknüpfung unter Windows oder über <strong>Programme</strong> unter macOS. Den Start bei der Anmeldung findest du unter Settings.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="app-demo" aria-labelledby="app-heading">
+      <h2 id="app-heading">App ausprobieren</h2>
+      <p>Das ist die echte App mit Beispieldaten. Klick dich durch die Seiten und scrolle; nichts wird an ein Gerät gesendet. Die App selbst gibt es bisher nur auf Englisch.</p>
+      <div class="app-window">
+        <iframe src="{{root}}app/#home" title="AI Companion App mit Beispieldaten" loading="lazy" lang="en"></iframe>
+      </div>
+    </section>
+    <div class="setup-links">
+      <a href="{{root}}de/doku/">Schnellstart lesen</a>
+    </div>
+  </main>
+</body>
+</html>

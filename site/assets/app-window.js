@@ -16,7 +16,7 @@ for (const frame of document.querySelectorAll('.app-window')) {
     if (scrolls) {
       frame.tabIndex = 0;
       frame.setAttribute('role', 'region');
-      frame.setAttribute('aria-label', `${iframe.title}, scrolls sideways`);
+      frame.setAttribute('aria-label', `${iframe.title}, ${document.documentElement.lang === 'de' ? 'seitlich scrollbar' : 'scrolls sideways'}`);
     } else {
       frame.removeAttribute('tabindex');
       frame.removeAttribute('role');

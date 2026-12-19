@@ -8,8 +8,9 @@ Templates are input to the React build, not separately published static websites
 
 - Parent directory [website/](../website-documentation.md)
 - Group [index](index-documentation.md) — Author the product introduction and interactive preview container.
-- Directory [datenschutz/](datenschutz/datenschutz-documentation.md) — Privacy policy (Datenschutzerklärung) for the website.
+- Directory [de/](de/de-documentation.md) — German home page template (same structure as website/pages/index.html).
 - Directory [doku/](doku/doku-documentation.md) — Author quick-start content and section links.
 - Directory [download/](download/download-documentation.md) — Author setup instructions and copyable installation commands.
-- Directory [impressum/](impressum/impressum-documentation.md) — Legal notice (Impressum) required by § 5 DDG and § 18 MStV.
+- Directory [legal/](legal/legal-documentation.md) — English legal notice template; the German Impressum (de/impressum) is authoritative.
+- Directory [privacy/](privacy/privacy-documentation.md) — English privacy policy template; the German Datenschutzerklärung (de/datenschutz) is authoritative.
 <!-- resource-bound:index:end -->

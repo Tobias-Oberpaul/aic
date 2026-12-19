@@ -86,6 +86,10 @@
 .ds-prose .setup-steps h3 { margin: 2px 0 8px; font-size: 16px; }
 .ds-prose .setup-steps p { margin-block: 8px; }
 .app-window:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+/* Language switch: a text link with the geometry of the header's icon toggles. */
+[data-ds-header] .ds-lang-toggle { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 6px; color: hsl(var(--foreground)); font: 600 12px/1 var(--ds-font-sans); letter-spacing: .04em; text-decoration: none; }
+[data-ds-header] .ds-lang-toggle:hover { background: hsl(var(--accent)); }
+[data-ds-header] .ds-lang-toggle:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
 /* Open Source: icon button in the header actions, same geometry as the theme and motion toggles. */
 [data-ds-header] .ds-oss-toggle { flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 6px; box-shadow: none; }
 [data-ds-header] .ds-oss-toggle svg { width: 16px; height: 16px; stroke-width: 2; }
@@ -115,7 +119,8 @@ html { scroll-padding-top: calc(var(--site-header, 104px) + 16px); }
 .site-footer a:hover, .site-footer a[aria-current="page"], .ds-prose .site-footer a:not(.ds-button):hover { color: hsl(var(--foreground)); text-decoration: underline; text-underline-offset: 3px; }
 .site-footer a:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
 @media (max-width: 767px) { .site-footer { padding-inline: 16px; } }
-/* In the documentation reader the footer sits at the end of the article. */
-[data-ds-reader] .site-footer { margin-top: 48px; padding-inline: 0; }
+/* The documentation page scrolls inside its reader: the footer is the reader's last child,
+   full width with the same insets as everywhere else. */
+[data-ds-reader] { padding-bottom: 0; }
 .legal .page-header { margin-bottom: 32px; }
 .legal-date { font-size: 13px; }
