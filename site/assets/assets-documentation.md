@@ -5,6 +5,7 @@ Assets consumed by the local website or display engine.
 - `flow-map.js` — Interactive connection map: nodes, routed connections, focus on hover and the explanation card.
 - `flow-map.css` — Styles of the connection map and its overview section, on the shared design tokens.
 - `favicon.svg` — Supplies the monochrome Companion mark for the header and browser tab. Its default color follows the browser color scheme. The React app sets the theme fragment for the browser tab.
+- `companion-base.svg` — The Companion mark without ears, arms and feet, used as the icon of the preview's shape toggle. Generated in the development repository (`packages/brand`).
 - `preview-loader.js` — Loads the current firmware preview and displays its version.
 - `setup.css` — Compatibility placeholder; setup content uses the shared DS recipes.
 - `motion.css` — Generated copy of the installed MDK motion stylesheet; required by the animated shared TOC.
