@@ -12,7 +12,8 @@ const STEP_MS = 6500;                                  // tour: time per part
 const PAD = 90;                                        // tour: space around the part in view
 const MAX_ZOOM = 1.5;                                  // tour: at most this much closer than the whole map
 const TOUR_HEIGHT = 0.62;                              // tour frame height: share of the window
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// Reduce animations: the site header toggle or the system setting (html[data-reduced-motion]).
+const reducedMotion = { get matches() { return document.documentElement.dataset.reducedMotion === 'true' || matchMedia('(prefers-reduced-motion: reduce)').matches; } };
 const SVG = 'http://www.w3.org/2000/svg';
 const R = 8;                                            // corner radius of the connections
 
@@ -237,6 +238,9 @@ function build() {
     play.setAttribute('aria-label', on ? data.play : data.pause);
     play.title = on ? data.play : data.pause;
   };
+  // Turning on Reduce animations stops a running tour; turning it off does not restart it.
+  new MutationObserver(() => { if (reducedMotion.matches && !paused) setPaused(true); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-reduced-motion'] });
   const tick = (now) => {
     raf = requestAnimationFrame(tick);
     if (mode !== 'tour' || paused || document.hidden) return;
