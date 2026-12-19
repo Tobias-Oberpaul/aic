@@ -6,7 +6,7 @@
   <meta name="description" content="AI Companion connects you to your coding agent. Get notified when Codex finishes and speak your next request into the same chat.">
   <title>AI Companion</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/site.css?v=8">
+  <link rel="stylesheet" href="assets/site.css?v=9">
 
 </head>
 <body class="home">
@@ -30,20 +30,21 @@
           <noscript>Enable JavaScript to use the 3D preview.</noscript>
         </div>
         <figcaption class="demo-caption">
-          <span id="case-instructions">Try an agent state, or tap, hold or swipe the display. Drag outside the display to rotate.</span>
-          <small id="case-version" hidden></small>
-          <div id="case-states" role="group" aria-label="Simulate an agent state" hidden>
-            <button type="button" class="ds-button ds-button--outline ds-button--size-default" data-state="idle" aria-pressed="true">Ready</button>
-            <button type="button" class="ds-button ds-button--outline ds-button--size-default" data-state="listening" aria-pressed="false">Listening</button>
-            <button type="button" class="ds-button ds-button--outline ds-button--size-default" data-state="working" aria-pressed="false">Working</button>
-            <button type="button" class="ds-button ds-button--outline ds-button--size-default" data-state="done" aria-pressed="false">Done</button>
-            <button type="button" class="ds-button ds-button--outline ds-button--size-default" data-state="approval" aria-pressed="false">Approval</button>
+          <div class="demo-note">
+            <span id="case-instructions">Try an agent state, or tap, hold or swipe the display. Drag outside the display to rotate.</span>
+            <small id="case-version" hidden></small>
           </div>
-          <div id="case-shell" hidden>
-            <div id="case-colors" role="radiogroup" aria-label="Shell colour"></div>
-            <div class="ds-segmented-control" role="radiogroup" aria-label="Shell shape">
-              <label><input type="radio" name="case-shape" value="full" checked><span>With ears and feet</span></label>
-              <label><input type="radio" name="case-shape" value="base"><span>Base shell</span></label>
+          <div class="case-tools">
+            <div id="case-states" class="case-picker" role="group" aria-label="Simulate an agent state" hidden>
+              <button type="button" class="ds-button ds-button--outline ds-button--size-default is-active" data-state="idle" aria-pressed="true">Ready</button>
+              <button type="button" class="ds-button ds-button--outline ds-button--size-default" data-state="listening" aria-pressed="false">Listening</button>
+              <button type="button" class="ds-button ds-button--outline ds-button--size-default" data-state="working" aria-pressed="false">Working</button>
+              <button type="button" class="ds-button ds-button--outline ds-button--size-default" data-state="done" aria-pressed="false">Done</button>
+              <button type="button" class="ds-button ds-button--outline ds-button--size-default" data-state="approval" aria-pressed="false">Approval</button>
+            </div>
+            <div id="case-shell" hidden>
+              <div id="case-colors" class="case-picker" role="radiogroup" aria-label="Shell colour"></div>
+              <button type="button" id="case-shape" class="ds-button ds-button--outline ds-button--size-icon" aria-pressed="true" aria-label="Ears and feet" title="Ears and feet"><span class="case-shape-icon" aria-hidden="true"></span></button>
             </div>
           </div>
         </figcaption>
