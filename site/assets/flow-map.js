@@ -1,5 +1,5 @@
 // Map of what flows between the agents, the AI Companion app and the device, drawn inline in
-// #flow-map with the site's design tokens (light and dark theme) and the device colour.
+// #flow-map (documentation page) with the site's design tokens (light and dark theme) and the device colour.
 // Tour (default): a preview that zooms from one part to the next on a timer; pause and
 // progress at the bottom left, previous / next at the bottom right, "Explore the system"
 // follows the pointer. A click opens it interactively: the whole map, where hovering,
@@ -204,6 +204,7 @@ function build() {
   const legend = el('ul', { class: 'fm-legend' }, ...data.legend.map((l) => el('li', { class: `fm-legend--${l.tone}`, text: l.label })));
   host.replaceChildren(legend, frame);
   const stage = scroller.firstChild;
+  const placeholder = el('div', { class: 'fm-placeholder' });
   // pans and zooms are transitions on the canvas; they stay off while resizing
   const fitScale = () => scroller.clientWidth / data.width;
   const view = (box) => {
@@ -269,6 +270,10 @@ function build() {
     frame.setAttribute('aria-modal', 'true');
     frame.setAttribute('aria-label', data.title);
     document.documentElement.classList.add('fm-fullscreen');
+    // out of the article while full screen: no ancestor transform or prose style applies
+    placeholder.style.height = `${frame.offsetHeight}px`;
+    frame.replaceWith(placeholder);
+    document.body.append(frame);
     clear();
     layout();
     close.focus();
@@ -279,6 +284,7 @@ function build() {
     frame.classList.replace('is-explore', 'is-tour');
     for (const a of ['role', 'aria-modal', 'aria-label']) frame.removeAttribute(a);
     document.documentElement.classList.remove('fm-fullscreen');
+    if (placeholder.isConnected) placeholder.replaceWith(frame);
     scroller.scrollLeft = 0;
     layout();
     goTo(step);
@@ -314,4 +320,12 @@ function build() {
   if (new URLSearchParams(location.search).get('map') === 'open') { host.scrollIntoView({ block: 'start' }); explore(); }
 }
 
+// Accent: the colour set on the Companion in the overview preview (preview.js keeps it for
+// the other pages), so the map has the device colour on the documentation page too.
+if (host && !getComputedStyle(document.documentElement).getPropertyValue('--device-accent').trim()) {
+  try {
+    const c = localStorage.getItem('aic-device-accent');
+    if (/^#[0-9a-f]{6}$/i.test(c || '')) document.documentElement.style.setProperty('--device-accent', c);
+  } catch { /* storage blocked */ }
+}
 if (data && host) build();
