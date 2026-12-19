@@ -29,7 +29,8 @@ const social=(file,template)=>{
  const description=template.match(/<meta name="description" content="([^"]*)"/)?.[1]??'';
  return `<link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Companion"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">`;
 };
-const routes=[['index.html','Overview','assets/preview-loader.js?v=2'],['doku/index.html','Documentation','../assets/flow-map.js?v=8'],['download/index.html','Setup','../assets/app-window.js?v=3']];
+const TIP='assets/tooltip.js?v=1';
+const routes=[['index.html','Overview',['assets/preview-loader.js?v=2',TIP]],['doku/index.html','Documentation',['../assets/flow-map.js?v=8','../'+TIP]],['download/index.html','Setup',['../assets/app-window.js?v=3','../'+TIP]]];
 for(const [file,current,script] of routes){
  const template=await readFile('website/pages/'+file,'utf8');
  const base=file.includes('/')?'../':'./';

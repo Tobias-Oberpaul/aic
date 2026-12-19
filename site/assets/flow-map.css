@@ -105,9 +105,10 @@ button.fm-group { cursor: pointer; }
 /* the whole preview is one button that opens the map */
 .fm-opener { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .fm-opener:focus-visible { outline: 2px solid var(--fm-accent); outline-offset: -4px; border-radius: inherit; }
-.fm-tip { position: absolute; top: 0; left: 0; z-index: 3; padding: .35rem .7rem; border: 1px solid hsl(var(--border)); border-radius: 999px;
-  background: hsl(var(--popover, var(--card))); color: hsl(var(--popover-foreground, var(--card-foreground))); font-size: .8125rem; font-weight: 500;
-  white-space: nowrap; pointer-events: none; opacity: 0; box-shadow: 0 4px 14px hsl(0 0% 0% / .12); transition: opacity .15s; }
+/* "Explore the system" follows the pointer; styled like the site tooltip (inverted). */
+.fm-tip { position: absolute; top: 0; left: 0; z-index: 3; padding: 6px 10px; border-radius: 8px;
+  background: hsl(var(--foreground)); color: hsl(var(--background)); font: 500 13px/1.35 var(--ds-font-sans);
+  white-space: nowrap; pointer-events: none; opacity: 0; box-shadow: 0 4px 12px -4px #00000040; transition: opacity .15s; }
 .fm-tip.is-on { opacity: 1; }
 .fm-controls { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; pointer-events: none; }
 .fm-controls > div { display: flex; align-items: center; gap: .75rem; }
