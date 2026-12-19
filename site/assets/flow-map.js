@@ -152,6 +152,10 @@ function build() {
       el('p', { text: text.info }),
       flows.length ? el('ul', { class: 'fm-flows' }, ...flows) : null].filter(Boolean));
     card.hidden = !withCard;
+    // The card sits in a bottom corner; for items in the right half it moves to the left
+    // corner so it never covers what it explains (or the item's neighbours).
+    const box = boxes.get(id)?.getBoundingClientRect(), area = frame.getBoundingClientRect();
+    card.classList.toggle('is-left', !!box && box.left + box.width / 2 > area.left + area.width / 2);
   };
   const clear = () => {
     canvas.classList.remove('is-focused');
@@ -206,6 +210,10 @@ function build() {
   host.replaceChildren(legend, frame);
   const stage = scroller.firstChild;
   const placeholder = el('div', { class: 'fm-placeholder' });
+  // In the tour the map is a moving picture: not focusable and hidden from assistive tech (its
+  // dimmed parts are not targets). The opener and the tour controls are the controls.
+  const tourOnly = () => { scroller.inert = true; scroller.setAttribute('aria-hidden', 'true'); };
+  tourOnly();
   // pans and zooms are transitions on the canvas; they stay off while resizing
   const fitScale = () => scroller.clientWidth / data.width;
   const view = (box) => {
@@ -270,6 +278,8 @@ function build() {
   const explore = () => {
     mode = 'explore';
     frame.classList.replace('is-tour', 'is-explore');
+    scroller.inert = false;
+    scroller.removeAttribute('aria-hidden');
     frame.setAttribute('role', 'dialog');
     frame.setAttribute('aria-modal', 'true');
     frame.setAttribute('aria-label', data.title);
@@ -286,6 +296,7 @@ function build() {
     mode = 'tour';
     pinned = null;
     frame.classList.replace('is-explore', 'is-tour');
+    tourOnly();
     for (const a of ['role', 'aria-modal', 'aria-label']) frame.removeAttribute(a);
     document.documentElement.classList.remove('fm-fullscreen');
     if (placeholder.isConnected) placeholder.replaceWith(frame);

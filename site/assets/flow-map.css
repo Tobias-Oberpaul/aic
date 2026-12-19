@@ -130,6 +130,8 @@ button.fm-group { cursor: pointer; }
 .fm-frame.is-explore .fm-scroller { display: grid; overflow: auto; }
 .fm-frame.is-explore .fm-stage { margin: auto; }
 .fm-frame.is-explore .fm-card { position: fixed; right: 1.25rem; bottom: 1.25rem; }
+.fm-card.is-left { right: auto; left: 1rem; }
+.fm-frame.is-explore .fm-card.is-left { right: auto; left: 1.25rem; }
 @media (max-width: 640px) { .fm-bar .fm-legend { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fm-canvas { transition: none; } }
 :root[data-reduced-motion="true"] .fm-canvas { transition: none; }
