@@ -3,6 +3,8 @@ import {useMdkReveal} from '@tobiasoberpaul/design-system/site-motion';
 import {ProductHeader} from '@tobiasoberpaul/design-system/product-header';
 import {useCodeBlocks} from '@tobiasoberpaul/design-system/code-block';
 import {DocumentationToc} from '@tobiasoberpaul/design-system/documentation-toc';
+import {Button} from '@tobiasoberpaul/design-system/ui/button';
+import {CodeXml} from 'lucide-react';
 
 export function App({base,current,content,mainClass,footer,scripts,sections=[]}){
  const root=useRef(null),article=useRef(null),header=useRef(null);
@@ -19,11 +21,24 @@ export function App({base,current,content,mainClass,footer,scripts,sections=[]})
   if(favicon)favicon.href=mark;
  },[mark]);
  useEffect(()=>{
+  const card=document.getElementById('open-source'),button=document.querySelector('[data-open-source]');
+  if(!card||!button)return;
+  const place=(event)=>{
+   if(event.newState!=='open')return;
+   const b=button.getBoundingClientRect();
+   card.style.top=`${Math.round(b.bottom+8)}px`;
+   card.style.right=`${Math.max(16,Math.round(document.documentElement.clientWidth-b.right))}px`;
+  };
+  card.addEventListener('beforetoggle',place);
+  return()=>card.removeEventListener('beforetoggle',place);
+ },[]);
+ useEffect(()=>{
   // Imperative device and document helpers initialize only after React owns the page.
   for(const script of scripts)import(new URL(script,location.href).href).catch(error=>console.error('Page integration failed:',error));
  },[scripts]);
- // Open-source notice: a permanent button at the bottom right on every page. The card is a
- // native popover (click outside or Escape closes it, focus returns to the button).
+ // Open-source notice: an icon button in the header next to the theme and motion toggles. The
+ // card is a native popover (click outside or Escape closes it, focus returns to the button),
+ // placed under the button when it opens.
  const sources=[['App','aic-app','https://github.com/Tobias-Oberpaul/aic-app'],['Website','aic','https://github.com/Tobias-Oberpaul/aic'],['Design system','design-system','https://github.com/Tobias-Oberpaul/design-system']];
  const credits=[['Speech recognition','whisper.cpp (MIT)','https://github.com/ggml-org/whisper.cpp'],['Firmware','ESP-IDF (Apache 2.0)','https://github.com/espressif/esp-idf'],['Display','LVGL (MIT)','https://github.com/lvgl/lvgl']];
  const links=[['Overview',base],['Documentation',base+'doku/'],['Setup',base+'download/']];
@@ -31,13 +46,13 @@ export function App({base,current,content,mainClass,footer,scripts,sections=[]})
   <ProductHeader headerRef={header} overlay={documentation} className="top ds-website-header" navigationLabel="Main navigation" onThemeChange={setTheme}
    brand={<a className="brand" href={base}><img src={mark} alt="" width="28" height="28"/> AI Companion</a>}
    navigation={links.map(([label,href])=><a key={label} href={href} aria-current={label===current?'page':undefined}>{label}</a>)}
+   actions={<Button type="button" variant="ghost" size="icon" className="ds-oss-toggle" data-open-source="" popoverTarget="open-source" aria-haspopup="dialog" aria-label="Open source" title="Open source"><CodeXml aria-hidden="true"/></Button>}
    />
   <>{documentation?<main id="main" className="documentation" data-ds-reader="" ref={root}>
     <DocumentationToc sections={sections} root={root} article={article} header={header}/>
     <article ref={article} className="ds-prose"><div dangerouslySetInnerHTML={pageContent}/>{footer&&<footer className="ds-footer" dangerouslySetInnerHTML={{__html:footer}}/>}</article>
    </main>:<><main id="main" ref={article} className={mainClass||undefined} dangerouslySetInnerHTML={pageContent}/>{footer&&<footer className="ds-footer wrap" dangerouslySetInnerHTML={{__html:footer}}/>}</>}
   </>{controls}
-  <button type="button" className="oss-button" popoverTarget="open-source" aria-haspopup="dialog">Open Source</button>
   <div id="open-source" className="oss-card" popover="auto" role="dialog" aria-labelledby="open-source-title">
    <h2 id="open-source-title">Open Source</h2>
    <dl>{sources.map(([label,name,href])=><div key={label}><dt>{label}</dt><dd><a href={href}>{name} on GitHub</a></dd></div>)}</dl>
