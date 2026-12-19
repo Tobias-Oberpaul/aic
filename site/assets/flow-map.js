@@ -137,11 +137,11 @@ function build() {
       return el('li', { class: out ? 'out' : 'in' }, el('span', { class: 'fm-dir', text: e.both ? '⇄' : out ? '→' : '←' }),
         el('span', {}, el('strong', { text: other.label }), ': ', e.label));
     });
-    card.replaceChildren(
+    card.replaceChildren(...[
       text.kicker ? el('p', { class: 'fm-kicker', text: text.kicker }) : null,
       el('h3', { text: text === item ? (item.title || item.label) : `${item.label} · ${text.label}` }),
       el('p', { text: text.info }),
-      flows.length ? el('ul', { class: 'fm-flows' }, ...flows) : null);
+      flows.length ? el('ul', { class: 'fm-flows' }, ...flows) : null].filter(Boolean));
     card.hidden = false;
   };
   const clear = () => {
