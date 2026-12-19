@@ -19,11 +19,16 @@
 #case-shell:not([hidden]) { display: flex; align-items: flex-end; gap: .5rem; }
 .case-tools .ds-button { height: 44px; }
 .case-tools .ds-button--size-icon { width: 44px; }
-/* Pickers show the active choice; the others unfold above it on hover, focus or a first tap. */
-.case-picker:not([hidden]) { display: flex; flex-direction: column-reverse; align-items: stretch; gap: .25rem; }
-.case-picker > .is-active { order: -1; }
-.case-picker:not([data-open]) > :not(.is-active) { display: none; }
-.case-picker[data-open] { padding: .25rem; margin: -.25rem; border-radius: calc(var(--radius) + 2px); background: hsl(var(--background) / .9); box-shadow: 0 0 0 1px hsl(var(--border)); }
+/* Pickers show the active choice; the others lie stacked under it and slide up on hover, focus or a first tap. */
+.case-picker:not([hidden]) { position: relative; display: grid; }
+.case-picker > * { grid-area: 1 / 1; z-index: calc(10 - var(--i, 0)); transition: transform .22s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out; transition-delay: calc(var(--i, 0) * 18ms); }
+.case-picker:not([data-open]) > :not(.is-active) { pointer-events: none; opacity: 0; transform: translateY(calc(var(--i) * 5px)) scale(calc(1 - var(--i) * .06)); }
+.case-picker:not([data-open]) > .is-peek { opacity: 1; }
+.case-picker[data-open] > * { transform: translateY(calc(var(--i, 0) * -1 * (100% + .25rem))); }
+/* Keeps the pointer inside the picker across the gaps of the unfolded stack. */
+.case-picker[data-open]::before { content: ""; position: absolute; inset: auto 0 0; height: calc((var(--n) + 1) * 100% + var(--n) * .25rem); }
+#case-states .ds-button { min-width: 7.5rem; }
+@media (prefers-reduced-motion: reduce) { .case-picker > * { transition: none; } }
 #case-states .ds-button[aria-pressed="true"] { background: hsl(var(--secondary)); }
 .case-swatch { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid hsl(var(--input)); border-radius: calc(var(--radius) - 2px); background: hsl(var(--background)); cursor: pointer; }
 .case-swatch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
