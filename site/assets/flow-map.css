@@ -1,13 +1,15 @@
 /* Connection map (flow-map.js) on the shared design tokens, so it follows the light and dark
    theme like the rest of the site. Focus: the item and its connections stay, the rest dims.
-   Direction is shown by the travelling pulse: solid towards the device, dashed back. */
+   Direction is shown by the travelling pulse: solid towards the device, dashed back.
+   Accent: the colour set on the Companion in the preview (--device-accent, preview.js). */
+.flow-map { --fm-accent: var(--device-accent, #e7f23a); }
 .flow-section { display: grid; gap: 1.5rem; padding: clamp(2rem, 6svh, 4rem) var(--page-gutter); border-top: 1px solid hsl(var(--border)); }
 .flow-section h2 { margin: .25rem 0 .5rem; }
 .flow-section .intro { margin: 0; max-width: 42rem; color: hsl(var(--muted-foreground)); }
 
 .flow-map { display: grid; gap: .75rem; }
 .fm-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0; padding: 0; list-style: none; color: hsl(var(--muted-foreground)); font-size: .875rem; }
-.fm-legend li::before { content: ""; display: inline-block; width: 1.25rem; margin: 0 .5rem .2rem 0; vertical-align: middle; border-top: 2px solid hsl(var(--foreground)); }
+.fm-legend li::before { content: ""; display: inline-block; width: 1.25rem; margin: 0 .5rem .2rem 0; vertical-align: middle; border-top: 2px solid var(--fm-accent); }
 .fm-legend--in::before { border-top-style: dashed !important; }
 .fm-frame { position: relative; border: 1px solid hsl(var(--border)); border-radius: calc(var(--radius) + 4px); background: hsl(var(--background)); overflow: hidden; }
 .fm-scroller { overflow-x: auto; scrollbar-width: thin; }
@@ -30,7 +32,7 @@ button.fm-group { cursor: pointer; }
   border-radius: var(--radius); background: hsl(var(--card)); color: hsl(var(--card-foreground)); font: inherit; font-size: 13px; text-align: left; cursor: pointer;
   transition: opacity .2s, background-color .15s, border-color .15s, box-shadow .15s; }
 .fm-node:hover { background: hsl(var(--accent)); }
-.fm-node:focus-visible, .fm-group:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.fm-node:focus-visible, .fm-group:focus-visible { outline: 2px solid var(--fm-accent); outline-offset: 2px; }
 .fm-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fm-tag { padding: 0 4px; border: 1px solid hsl(var(--border)); border-radius: 4px; color: hsl(var(--muted-foreground)); font-size: 10px; line-height: 14px; }
 .fm-node--pill { border-radius: 999px; }
@@ -42,7 +44,7 @@ button.fm-group { cursor: pointer; }
 
 /* connections */
 .fm-wire { fill: none; stroke: hsl(var(--border)); stroke-width: 1.5; transition: stroke .2s, opacity .2s; }
-.fm-pulse { fill: none; stroke: hsl(var(--muted-foreground)); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 5 95; opacity: .7;
+.fm-pulse { fill: none; stroke: var(--fm-accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 5 95; opacity: .7;
   animation: fm-flow 3.2s linear infinite; transition: opacity .2s; }
 .fm-edge--in .fm-pulse, .fm-pulse--back { stroke-dasharray: 1.5 2 1.5 95; }
 .fm-pulse--back { animation-direction: reverse; animation-delay: -1.6s; }
@@ -51,12 +53,12 @@ button.fm-group { cursor: pointer; }
 /* focus */
 .fm-canvas.is-focused .fm-node, .fm-canvas.is-focused .fm-group, .fm-canvas.is-focused .fm-boundary { opacity: .3; }
 .fm-canvas.is-focused .is-related, .fm-canvas.is-focused .is-active { opacity: 1; }
-.fm-canvas.is-focused .fm-node.is-active { background: hsl(var(--accent)); border-color: hsl(var(--foreground) / .5); }
-.fm-canvas.is-focused .fm-group.is-active { border-color: hsl(var(--foreground) / .5); }
+.fm-canvas.is-focused .fm-node.is-active { background: hsl(var(--accent)); border-color: var(--fm-accent); box-shadow: 0 0 0 1px var(--fm-accent); }
+.fm-canvas.is-focused .fm-group.is-active { border-color: var(--fm-accent); }
 .fm-canvas.is-focused .fm-edge .fm-wire { opacity: .35; }
 .fm-canvas.is-focused .fm-edge .fm-pulse { opacity: 0; }
-.fm-canvas.is-focused .fm-edge.is-on .fm-wire { opacity: 1; stroke: hsl(var(--muted-foreground)); }
-.fm-canvas.is-focused .fm-edge.is-on .fm-pulse { opacity: 1; stroke: hsl(var(--foreground)); stroke-width: 2.5; animation-duration: 1.6s; }
+.fm-canvas.is-focused .fm-edge.is-on .fm-wire { opacity: 1; stroke: color-mix(in srgb, var(--fm-accent) 45%, hsl(var(--border))); }
+.fm-canvas.is-focused .fm-edge.is-on .fm-pulse { opacity: 1; stroke-width: 2.5; animation-duration: 1.6s; }
 .fm-canvas.is-focused .fm-edge.is-on .fm-pulse--back { animation-delay: -.8s; }
 
 /* explanation card, bottom right of the map */
@@ -70,15 +72,19 @@ button.fm-group { cursor: pointer; }
 .fm-flows { display: grid; gap: .4rem; margin: .8rem 0 0; padding: .8rem 0 0; border-top: 1px solid hsl(var(--border)); list-style: none; line-height: 1.4; color: hsl(var(--muted-foreground)); }
 .fm-flows li { display: grid; grid-template-columns: 1.1rem 1fr; }
 .fm-flows strong { color: hsl(var(--foreground)); font-weight: 600; }
-.fm-dir { color: hsl(var(--foreground)); }
+.fm-dir { color: var(--fm-accent); }
 @keyframes fm-card { from { opacity: 0; transform: translateY(4px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .fm-pulse { animation: none; opacity: 0 !important; }
-  .fm-canvas.is-focused .fm-edge.is-on .fm-wire { stroke: hsl(var(--foreground)); }
+  .fm-canvas.is-focused .fm-edge.is-on .fm-wire { stroke: var(--fm-accent); }
   .fm-card { animation: none; }
 }
 /* narrow: the card below the map instead of over it */
 @media (max-width: 767px) {
   .fm-card { position: static; width: auto; max-height: none; margin: 0; border-width: 1px 0 0; border-radius: 0; box-shadow: none; }
 }
+
+/* Light theme: a bright device colour (yellow) needs depth to show on white. */
+:root:not([data-theme="dark"]):not(.dark) .flow-map { --fm-accent: color-mix(in srgb, var(--device-accent, #e7f23a) 70%, #000); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not(.light) .flow-map { --fm-accent: var(--device-accent, #e7f23a); } }
