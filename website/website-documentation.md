@@ -11,5 +11,6 @@ React controls the shared header and page shell. Page templates own product cont
 - Parent directory [aic-website/](../aic-website-documentation.md)
 - Group [app](app-documentation.md) — Render the website through React using the shared design-system header.
 - Group [client](client-documentation.md) — Hydrate the prerendered website with the same React component and page data.
+- Directory [app-demo/](app-demo/app-demo-documentation.md) — Sample-data stand-in for the desktop app, used by the setup page demo.
 - Directory [pages/](pages/pages-documentation.md) — Store authored page content and head metadata for React prerendering.
 <!-- resource-bound:index:end -->
