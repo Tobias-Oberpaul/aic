@@ -21,10 +21,11 @@
 #case-shell:not([hidden]) { display: flex; align-items: flex-end; gap: .5rem; }
 .case-tools .ds-button { height: 44px; }
 .case-tools .ds-button--size-icon { width: 44px; }
-/* Pickers show the active choice; the others lie stacked under it and slide up on hover, focus or a first tap. */
+/* Pickers show the active choice; the others lie stacked behind it, peeking out above, and slide up on hover, focus or a first tap. */
 .case-picker:not([hidden]) { position: relative; display: grid; }
 .case-picker > * { grid-area: 1 / 1; z-index: calc(10 - var(--i, 0)); transition: transform .22s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out; transition-delay: calc(var(--i, 0) * 18ms); }
-.case-picker:not([data-open]) > :not(.is-active) { pointer-events: none; opacity: 0; transform: translateY(calc(var(--i) * 5px)) scale(calc(1 - var(--i) * .06)); }
+/* Peek above the active item, towards where the stack unfolds; scaled from the top edge so each one shows a 5 px strip. */
+.case-picker:not([data-open]) > :not(.is-active) { pointer-events: none; opacity: 0; transform-origin: top center; transform: translateY(calc(var(--i) * -5px)) scale(calc(1 - var(--i) * .06)); }
 .case-picker:not([data-open]) > .is-peek { opacity: 1; }
 .case-picker[data-open] > * { transform: translateY(calc(var(--i, 0) * -1 * (100% + .25rem))); }
 /* Keeps the pointer inside the picker across the gaps of the unfolded stack. */
