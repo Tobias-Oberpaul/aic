@@ -14,13 +14,13 @@ const compiled=await build({entryPoints:['website/app.jsx'],bundle:true,platform
 const module={exports:{}};new Function('module','exports','require',compiled.outputFiles[0].text)(module,module.exports,require);
 const {App}=module.exports;
 await build({entryPoints:['website/client.jsx'],outfile:'site/assets/react-site.js',bundle:true,format:'esm',jsx:'automatic',minify:true,define:{'process.env.NODE_ENV':'"production"'}});
-const routes=[['index.html','Overview','assets/preview-loader.js?v=2'],['doku/index.html','Documentation',null],['download/index.html','Setup',null]];
+const routes=[['index.html','Overview',['assets/preview-loader.js?v=2','assets/flow-map.js?v=1']],['doku/index.html','Documentation',null],['download/index.html','Setup',null]];
 for(const [file,current,script] of routes){
  const template=await readFile('website/pages/'+file,'utf8');
  const base=file.includes('/')?'../':'./';
  const main=template.match(/<main([^>]*)>([\s\S]*?)<\/main>/);
  if(!main)throw new Error('Missing page content: '+file);
- const data={base,current,content:main[2],mainClass:main[1].match(/class="([^"]*)"/)?.[1]??'',footer:template.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1]??'',scripts:script?[script]:[]};
+ const data={base,current,content:main[2],mainClass:main[1].match(/class="([^"]*)"/)?.[1]??'',footer:template.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1]??'',scripts:script?[script].flat():[]};
  if(current==='Documentation'){
   data.content=data.content.match(/<article[^>]*>([\s\S]*?)<\/article>/)?.[1]??data.content;
   data.sections=[...data.content.matchAll(/<section id="([^"]+)"[^>]*>\s*<h2[^>]*>([^<]+)<\/h2>/g)].map(([,id,title])=>({id,title}));
