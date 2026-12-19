@@ -8,6 +8,8 @@
 .flow-section .intro { margin: 0; max-width: 42rem; color: hsl(var(--muted-foreground)); }
 
 .flow-map { display: grid; gap: .75rem; }
+/* A section for its accessible name; keep the spacing it had as a plain block in the article. */
+.ds-prose section.flow-map { margin-top: 16px; }
 .fm-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0; padding: 0; list-style: none; color: hsl(var(--muted-foreground)); font-size: .875rem; }
 .fm-legend li::before { content: ""; display: inline-block; width: 1.25rem; margin: 0 .5rem .2rem 0; vertical-align: middle; border-top: 2px solid var(--fm-accent); }
 .fm-legend--in::before { border-top-style: dashed !important; }

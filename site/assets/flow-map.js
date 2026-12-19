@@ -7,7 +7,7 @@
 // Layout, copy and tour: #flow-map-data in the page.
 const data = JSON.parse(document.getElementById('flow-map-data')?.textContent || 'null');
 const host = document.getElementById('flow-map');
-const MIN_SCALE = 0.55;                                // explore: below this the map scrolls sideways
+const MIN_SCALE = 0.67;                                // explore: below this the map scrolls; keeps 36 px nodes at least 24 px (WCAG 2.5.8)
 const STEP_MS = 6500;                                  // tour: time per part
 const PAD = 90;                                        // tour: space around the part in view
 const MAX_ZOOM = 1.5;                                  // tour: at most this much closer than the whole map

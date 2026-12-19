@@ -23,16 +23,24 @@
 .case-tools .ds-button--size-icon { width: 44px; }
 /* Pickers show the active choice; the others lie stacked behind it, peeking out above, and slide up on hover, focus or a first tap. */
 .case-picker:not([hidden]) { position: relative; display: grid; }
-.case-picker > * { grid-area: 1 / 1; z-index: calc(10 - var(--i, 0)); transition: transform .22s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out; transition-delay: calc(var(--i, 0) * 18ms); }
-/* Peek above the active item, towards where the stack unfolds; scaled from the top edge so each one shows a 5 px strip. */
-.case-picker:not([data-open]) > :not(.is-active) { pointer-events: none; opacity: 0; transform-origin: top center; transform: translateY(calc(var(--i) * -5px)) scale(calc(1 - var(--i) * .06)); }
-.case-picker:not([data-open]) > .is-peek { opacity: 1; }
+.case-picker > * { grid-area: 1 / 1; z-index: calc(10 - var(--i, 0)); transition: transform .22s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out, visibility 0s; transition-delay: calc(var(--i, 0) * 18ms), calc(var(--i, 0) * 18ms), 0s; }
+/* Folded, the other choices are hidden (not focusable, not in the accessibility tree, no
+   overlapping targets). The two card edges above the active item are drawn by ::before and
+   ::after; they only show that the stack unfolds upwards. */
+.case-picker:not([data-open]) > :not(.is-active) { visibility: hidden; opacity: 0; transform-origin: top center; transform: translateY(calc(var(--i) * -5px)) scale(calc(1 - var(--i) * .06)); transition-delay: 0s, 0s, .22s; }
+.case-picker::before, .case-picker::after { content: ""; grid-area: 1 / 1; pointer-events: none; border: 1px solid hsl(var(--input)); border-radius: calc(var(--radius) - 2px); background: hsl(var(--background)); transform-origin: top center; transition: opacity .15s ease-out; }
+.case-picker::after { z-index: 9; transform: translateY(-5px) scale(.94); }
+.case-picker::before { z-index: 8; transform: translateY(-10px) scale(.88); }
+.case-picker[data-open]::after { opacity: 0; }
+.case-picker[data-open]::before { opacity: 0; }
+/* Open: the choices slide up one above the other. A transparent strip behind them keeps the
+   pointer inside the picker across the gaps. */
 .case-picker[data-open] > * { transform: translateY(calc(var(--i, 0) * -1 * (100% + .25rem))); }
-/* Keeps the pointer inside the picker across the gaps of the unfolded stack. */
-.case-picker[data-open]::before { content: ""; position: absolute; inset: auto 0 0; height: calc((var(--n) + 1) * 100% + var(--n) * .25rem); }
+.case-picker[data-open] { --bridge: calc((var(--n) + 1) * 100% + var(--n) * .25rem); }
+.case-picker[data-open]::before { z-index: 0; align-self: end; height: var(--bridge); transform: none; border: 0; background: none; opacity: 1; pointer-events: auto; }
 #case-states .ds-button { min-width: 7.5rem; }
-@media (prefers-reduced-motion: reduce) { .case-picker > * { transition: none; } }
-:root[data-reduced-motion="true"] .case-picker > * { transition: none; }
+@media (prefers-reduced-motion: reduce) { .case-picker > *, .case-picker::before, .case-picker::after { transition: none; } }
+:root[data-reduced-motion="true"] .case-picker > *, :root[data-reduced-motion="true"] .case-picker::before, :root[data-reduced-motion="true"] .case-picker::after { transition: none; }
 #case-states .ds-button[aria-pressed="true"] { background: hsl(var(--secondary)); }
 .case-swatch { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid hsl(var(--input)); border-radius: calc(var(--radius) - 2px); background: hsl(var(--background)); cursor: pointer; }
 .case-swatch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
@@ -66,8 +74,8 @@
 
 .setup-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:48px;}
 /* Setup: the real app renderer (site/app/) in a window frame; it scrolls inside. */
-.app-window { overflow: hidden; height: min(640px, 80svh); border: 1px solid hsl(var(--border)); border-radius: 12px; background: hsl(var(--background)); box-shadow: 0 1px 2px #0000000d, 0 12px 32px -12px #00000026; }
-.app-window iframe { display: block; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }
+.app-window { overflow-x: auto; overflow-y: hidden; height: min(640px, 80svh); border: 1px solid hsl(var(--border)); border-radius: 12px; background: hsl(var(--background)); box-shadow: 0 1px 2px #0000000d, 0 12px 32px -12px #00000026; }
+.app-window iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (max-width: 767px) { .app-window { height: min(480px, 70svh); } }
 /* Setup: numbered install steps with a rail. */
 .ds-prose ol.setup-steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
@@ -77,3 +85,4 @@
 .setup-steps > li:last-child { padding-bottom: 0; }
 .ds-prose .setup-steps h3 { margin: 2px 0 8px; font-size: 16px; }
 .ds-prose .setup-steps p { margin-block: 8px; }
+.app-window:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }

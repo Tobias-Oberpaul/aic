@@ -2,3 +2,4 @@ node_modules/
 site/assets/design-system/
 
 site/assets/react-site.js
+site/assets/site.bundle.css
