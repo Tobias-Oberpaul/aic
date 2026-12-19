@@ -3,29 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Clone AI Companion from GitHub and set it up on Windows or macOS.">
+  <meta name="description" content="Install the AI Companion app on Windows or macOS. It connects your Companion to your agents and changes its settings.">
   <title>Setup · AI Companion</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../assets/site.css?v=5">
-
+  <link rel="stylesheet" href="../assets/site.css?v=14">
 </head>
 <body>
+  <main id="main" class="ds-content-page ds-prose setup">
+    <header class="page-header">
+      <p class="page-header-eyebrow">Setup</p>
+      <h1>Set up AI Companion</h1>
+      <p class="page-header-description">The AI Companion app runs on your computer. It connects your Companion over Bluetooth or USB, links it to your agents and changes its settings. Install it once on each computer you want to use.</p>
+    </header>
 
-  <main id="main" class="ds-content-page ds-prose">
-    <h1>Set up AI Companion</h1>
-    <p class="intro">Open Command Prompt on Windows or Terminal on macOS in the folder where you want to keep the project. Run these commands in order.</p>
-    <pre tabindex="0" data-code-label="Terminal"><code id="setup-commands">git clone https://github.com/Tobias-Oberpaul/aic-app.git
+    <section class="app-tour" aria-labelledby="app-heading">
+      <h2 id="app-heading">The app</h2>
+      <div class="ds-segmented-control app-tour-tabs" role="radiogroup" aria-label="App page">
+        <label><input type="radio" name="app-page" value="overview" checked><span>Overview</span></label>
+        <label><input type="radio" name="app-page" value="connections"><span>Connections</span></label>
+        <label><input type="radio" name="app-page" value="settings"><span>Settings</span></label>
+      </div>
+      <div class="app-tour-pages">
+        <figure class="app-tour-page" data-page="overview">
+          <div class="app-shot">
+            <img class="app-shot-light" src="../assets/app/overview-light.webp" width="1920" height="1080" alt="Overview page of the AI Companion app: the Companion is connected over Bluetooth, battery at 82 percent, linked to the chat Website redesign, with quick commands below." loading="lazy">
+            <img class="app-shot-dark" src="../assets/app/overview-dark.webp" width="1920" height="1080" alt="" loading="lazy">
+          </div>
+          <figcaption><strong>Overview.</strong> Whether the Companion is connected, its battery and the chat it talks to. Quick commands test sound and brightness.</figcaption>
+        </figure>
+        <figure class="app-tour-page" data-page="connections">
+          <div class="app-shot">
+            <img class="app-shot-light" src="../assets/app/connections-light.webp" width="1920" height="1080" alt="Connections page: two connected computers, MacBook Pro with push-to-talk and Studio PC, a tile to pair another computer, and the connection type Bluetooth, else USB." loading="lazy">
+            <img class="app-shot-dark" src="../assets/app/connections-dark.webp" width="1920" height="1080" alt="" loading="lazy">
+          </div>
+          <figcaption><strong>Connections.</strong> Up to three computers share one Companion. Approvals go back to the computer that asked; push-to-talk goes to the chat you used last.</figcaption>
+        </figure>
+        <figure class="app-tour-page" data-page="settings">
+          <div class="app-shot">
+            <img class="app-shot-light" src="../assets/app/settings-light.webp" width="1920" height="1080" alt="Settings page: choose the character Dot, Monster or Robot, brightness, display colour and sound." loading="lazy">
+            <img class="app-shot-dark" src="../assets/app/settings-dark.webp" width="1920" height="1080" alt="" loading="lazy">
+          </div>
+          <figcaption><strong>Settings.</strong> Character, brightness, colour and sound of the Companion, plus battery, launch at login and firmware updates.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="install-heading">
+      <h2 id="install-heading">Install</h2>
+      <ol class="setup-steps">
+        <li>
+          <h3>Prepare your computer</h3>
+          <p>Install Git and Node.js 24 LTS. On macOS, building Whisper for voice prompts also needs CMake and the Xcode Command Line Tools.</p>
+        </li>
+        <li>
+          <h3>Build the app</h3>
+          <p>Open Command Prompt on Windows or Terminal on macOS in the folder where you want to keep the project. Run these commands in order.</p>
+          <pre tabindex="0" data-code-label="Terminal"><code id="setup-commands">git clone https://github.com/Tobias-Oberpaul/aic-app.git
 cd aic-app
 npm run app:setup
 npm run app:launch</code></pre>
-    <section class="download-help">
-      <h2>Prerequisites</h2>
-      <p>You need Git and Node.js 24 LTS. On macOS, building Whisper also requires CMake and the Xcode Command Line Tools.</p>
-      <p>After setup, open <strong>AI Companion App</strong> from the desktop shortcut on Windows or <strong>Applications</strong> on macOS. You can enable launch at login in the app.</p>
-      <div class="setup-links">
-        <a href="../doku/">Read the quickstart</a>
-      </div>
+        </li>
+        <li>
+          <h3>Connect your Companion</h3>
+          <p>Plug in the Companion with a USB data cable. When the app shows <strong>Connected</strong>, you are ready. To use Bluetooth instead, follow <a href="../doku/#bluetooth">Pair over Bluetooth</a> in the quickstart.</p>
+          <p>Later, open <strong>AI Companion App</strong> from the desktop shortcut on Windows or from <strong>Applications</strong> on macOS. Launch at login is under Settings.</p>
+        </li>
+      </ol>
     </section>
+
+    <div class="setup-links">
+      <a href="../doku/">Read the quickstart</a>
+      <a href="https://github.com/Tobias-Oberpaul/aic-app">Source on GitHub</a>
+    </div>
   </main>
   <footer class="footer wrap"><span>AI Companion</span></footer>
 </body>
