@@ -14,7 +14,9 @@
 .fm-frame { position: relative; border: 1px solid hsl(var(--border)); border-radius: calc(var(--radius) + 4px); background: hsl(var(--background)); overflow: hidden; }
 .fm-scroller { overflow-x: auto; scrollbar-width: thin; }
 .fm-stage { position: relative; }
-.fm-canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; font-size: 14px; color: hsl(var(--foreground)); }
+.fm-canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; font-size: 14px; color: hsl(var(--foreground));
+  transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
+.fm-canvas.no-anim { transition: none; }
 .fm-lines { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
 
 /* sections and groups */
@@ -88,3 +90,28 @@ button.fm-group { cursor: pointer; }
 /* Light theme: a bright device colour (yellow) needs depth to show on white. */
 :root:not([data-theme="dark"]):not(.dark) .flow-map { --fm-accent: color-mix(in srgb, var(--device-accent, #e7f23a) 70%, #000); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not(.light) .flow-map { --fm-accent: var(--device-accent, #e7f23a); } }
+
+/* ---- tour (preview) and explore ---- */
+.fm-frame.is-tour .fm-scroller { overflow: hidden; }
+.fm-frame.is-tour .fm-canvas { pointer-events: none; }
+.fm-frame.is-tour .fm-card, .fm-frame.is-explore .fm-controls, .fm-frame.is-explore .fm-opener,
+.fm-frame.is-explore .fm-tip, .fm-frame.is-tour .fm-close { display: none; }
+/* the whole preview is one button that opens the map */
+.fm-opener { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.fm-opener:focus-visible { outline: 2px solid var(--fm-accent); outline-offset: -4px; border-radius: inherit; }
+.fm-tip { position: absolute; top: 0; left: 0; z-index: 3; padding: .35rem .7rem; border: 1px solid hsl(var(--border)); border-radius: 999px;
+  background: hsl(var(--popover, var(--card))); color: hsl(var(--popover-foreground, var(--card-foreground))); font-size: .8125rem; font-weight: 500;
+  white-space: nowrap; pointer-events: none; opacity: 0; box-shadow: 0 4px 14px hsl(0 0% 0% / .12); transition: opacity .15s; }
+.fm-tip.is-on { opacity: 1; }
+.fm-controls { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; pointer-events: none; }
+.fm-controls > div { display: flex; align-items: center; gap: .75rem; }
+.fm-controls button { pointer-events: auto; }
+.fm-control { position: relative; border-radius: 999px; background: hsl(var(--background) / .85); backdrop-filter: blur(6px); }
+.fm-step { margin: 0; padding: .3rem .6rem; border-radius: var(--radius); background: hsl(var(--background) / .75); backdrop-filter: blur(6px); font-size: .9375rem; font-weight: 600; }
+.fm-ring { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); transform: rotate(-90deg); pointer-events: none; }
+.fm-ring circle { fill: none; stroke-width: 2; }
+.fm-ring-track { stroke: transparent; }
+.fm-ring-bar { stroke: var(--fm-accent); stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; }
+.fm-close { position: absolute; top: .75rem; right: .75rem; z-index: 3; gap: .35rem; background: hsl(var(--background) / .9); }
+@media (prefers-reduced-motion: reduce) { .fm-canvas { transition: none; } }
+@media (max-width: 767px) { .fm-step { font-size: .8125rem; } }

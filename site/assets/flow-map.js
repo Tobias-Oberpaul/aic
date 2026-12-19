@@ -1,10 +1,18 @@
-// Interactive map of what flows between the agents, the AI Companion app and the device,
-// drawn inline in #flow-map with the site's design tokens (light and dark theme). Hovering,
-// focusing or tapping an item brings it and its connections into focus, dims the rest and
-// explains it in the card at the bottom right. Layout and copy: #flow-map-data in the page.
+// Map of what flows between the agents, the AI Companion app and the device, drawn inline in
+// #flow-map with the site's design tokens (light and dark theme) and the device colour.
+// Tour (default): a preview that zooms from one part to the next on a timer; pause and
+// progress at the bottom left, previous / next at the bottom right, "Explore the system"
+// follows the pointer. A click opens it interactively: the whole map, where hovering,
+// focusing or tapping an item focuses it and its connections and explains it in the card.
+// Layout, copy and tour: #flow-map-data in the page.
 const data = JSON.parse(document.getElementById('flow-map-data')?.textContent || 'null');
 const host = document.getElementById('flow-map');
-const MIN_SCALE = 0.55;                                // below: the map scrolls sideways
+const MIN_SCALE = 0.55;                                // explore: below this the map scrolls sideways
+const STEP_MS = 6500;                                  // tour: time per part
+const PAD = 90;                                        // tour: space around the part in view
+const MAX_ZOOM = 1.5;                                  // tour: at most this much closer than the whole map
+const TOUR_HEIGHT = 0.62;                              // tour frame height: share of the window
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const SVG = 'http://www.w3.org/2000/svg';
 const R = 8;                                            // corner radius of the connections
 
@@ -115,7 +123,7 @@ function build() {
   const card = el('aside', { class: 'fm-card', 'aria-live': 'polite', hidden: '' });
   // a chip without its own text explains its group
   const about = (id) => { const item = byId.get(id); return item?.info ? item : byId.get(item?.group)?.info ? byId.get(item.group) : null; };
-  const show = (id) => {
+  const show = (id, withCard = true) => {
     const item = byId.get(id), text = about(id);
     if (!text) return clear();
     const related = new Set([id]);
@@ -142,7 +150,7 @@ function build() {
       el('h3', { text: text === item ? (item.title || item.label) : `${item.label} · ${text.label}` }),
       el('p', { text: text.info }),
       flows.length ? el('ul', { class: 'fm-flows' }, ...flows) : null].filter(Boolean));
-    card.hidden = false;
+    card.hidden = !withCard;
   };
   const clear = () => {
     canvas.classList.remove('is-focused');
@@ -151,32 +159,139 @@ function build() {
     card.hidden = true;
   };
   let pinned = null;
+  let mode = 'tour';
   const idOf = (t) => t.closest?.('[data-id]')?.dataset.id;
-  canvas.addEventListener('pointerover', (ev) => { if (ev.pointerType === 'mouse' && !pinned) { const id = idOf(ev.target); id ? show(id) : clear(); } });
-  canvas.addEventListener('pointerleave', () => { if (!pinned) clear(); });
-  canvas.addEventListener('focusin', (ev) => { const id = idOf(ev.target); if (id) { pinned = null; show(id); } });
+  canvas.addEventListener('pointerover', (ev) => { if (mode === 'explore' && ev.pointerType === 'mouse' && !pinned) { const id = idOf(ev.target); id ? show(id) : clear(); } });
+  canvas.addEventListener('pointerleave', () => { if (mode === 'explore' && !pinned) clear(); });
+  canvas.addEventListener('focusin', (ev) => { const id = idOf(ev.target); if (id && mode === 'explore') { pinned = null; show(id); } });
   canvas.addEventListener('click', (ev) => {
+    if (mode !== 'explore') return;
     const id = idOf(ev.target);
     if (!id || !about(id) || pinned === id) { pinned = null; clear(); return; }
     pinned = id;
     show(id);
   });
 
-  // ---- inline frame: the map scales to the width, the card sits at its bottom right ----
-  const legend = el('ul', { class: 'fm-legend' }, ...data.legend.map((l) => el('li', { class: `fm-legend--${l.tone}`, text: l.label })));
-  const scroller = el('div', { class: 'fm-scroller' }, el('div', { class: 'fm-stage' }, canvas));
-  host.replaceChildren(legend, el('div', { class: 'fm-frame' }, scroller, card));
-  const stage = scroller.firstChild;
-  const fit = () => {
-    const k = Math.max(MIN_SCALE, Math.min(1, scroller.clientWidth / data.width));
-    canvas.style.transform = `scale(${k})`;
-    stage.style.width = `${data.width * k}px`;
-    stage.style.height = `${data.height * k}px`;
+  // ---- frame: tour (preview, zooms through the parts) or explore (interactive) ----
+  const icon = (name) => {
+    const paths = { pause: 'M9 6v12M15 6v12', play: 'M8 5l11 7-11 7z', prev: 'M15 6l-6 6 6 6', next: 'M9 6l6 6-6 6', close: 'M6 6l12 12M18 6L6 18' };
+    const e = svg('svg', { viewBox: '0 0 24 24', width: '16', height: '16', 'aria-hidden': 'true', fill: name === 'play' ? 'currentColor' : 'none',
+      stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    e.append(svg('path', { d: paths[name] }));
+    return e;
   };
-  new ResizeObserver(fit).observe(scroller);
-  fit();
-  host.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { pinned = null; clear(); } });
-  if (new URLSearchParams(location.search).get('map') === 'open') host.scrollIntoView({ block: 'start' });
+  const button = (cls, label, name) => {
+    const b = el('button', { type: 'button', class: `fm-control ds-button ds-button--outline ds-button--size-icon ${cls}`, 'aria-label': label, title: label });
+    b.append(icon(name));
+    return b;
+  };
+  const steps = data.tour;
+  const ring = svg('svg', { class: 'fm-ring', viewBox: '0 0 36 36', 'aria-hidden': 'true' });
+  ring.append(svg('circle', { cx: '18', cy: '18', r: '16', class: 'fm-ring-track' }), svg('circle', { cx: '18', cy: '18', r: '16', class: 'fm-ring-bar', pathLength: '100' }));
+  const play = button('fm-play', data.pause, 'pause');
+  play.prepend(ring);
+  const stepTitle = el('p', { class: 'fm-step', 'aria-live': 'polite' });
+  const prev = button('fm-prev', data.previous, 'prev');
+  const next = button('fm-next', data.next, 'next');
+  const close = el('button', { type: 'button', class: 'fm-close ds-button ds-button--outline ds-button--size-sm' }, icon('close'), data.backToTour);
+  const tip = el('span', { class: 'fm-tip', 'aria-hidden': 'true', text: data.explore });
+  const opener = el('button', { type: 'button', class: 'fm-opener', 'aria-label': data.explore });
+  const controls = el('div', { class: 'fm-controls' }, el('div', { class: 'fm-controls-start' }, play, stepTitle), el('div', { class: 'fm-controls-end' }, prev, next));
+  const scroller = el('div', { class: 'fm-scroller' }, el('div', { class: 'fm-stage' }, canvas));
+  const frame = el('div', { class: 'fm-frame is-tour' }, scroller, opener, tip, controls, close, card);
+  const legend = el('ul', { class: 'fm-legend' }, ...data.legend.map((l) => el('li', { class: `fm-legend--${l.tone}`, text: l.label })));
+  host.replaceChildren(legend, frame);
+  const stage = scroller.firstChild;
+  // pans and zooms are transitions on the canvas; they stay off while resizing
+  const fitScale = () => scroller.clientWidth / data.width;
+  const view = (box) => {
+    const W = scroller.clientWidth, H = stage.clientHeight;
+    const k = Math.min(W / (box.w + 2 * PAD), H / (box.h + 2 * PAD), fitScale() * MAX_ZOOM);
+    const x = Math.min(0, Math.max(W - data.width * k, W / 2 - (box.x + box.w / 2) * k));
+    const y = Math.min(0, Math.max(H - data.height * k, H / 2 - (box.y + box.h / 2) * k));
+    canvas.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+  };
+  const whole = { x: 0, y: 0, w: data.width, h: data.height };
+
+  let step = 0, started = 0, elapsed = 0, paused = reducedMotion.matches, raf = 0;
+  const target = (s) => (s.id ? byId.get(s.id) : whole);
+  const goTo = (i) => {
+    step = (i + steps.length) % steps.length;
+    elapsed = 0;
+    started = performance.now();
+    const s = steps[step];
+    stepTitle.textContent = s.title;
+    view(target(s));
+    if (s.id) show(s.id, false); else clear();
+  };
+  const setPaused = (on) => {
+    paused = on;
+    if (!on) started = performance.now() - elapsed;
+    play.replaceChildren(ring, icon(on ? 'play' : 'pause'));
+    play.setAttribute('aria-label', on ? data.play : data.pause);
+    play.title = on ? data.play : data.pause;
+  };
+  const tick = (now) => {
+    raf = requestAnimationFrame(tick);
+    if (mode !== 'tour' || paused || document.hidden) return;
+    elapsed = now - started;
+    ring.lastChild.style.strokeDashoffset = String(100 - Math.min(100, elapsed / STEP_MS * 100));
+    if (elapsed >= STEP_MS) goTo(step + 1);
+  };
+  play.addEventListener('click', () => setPaused(!paused));
+  prev.addEventListener('click', () => goTo(step - 1));
+  next.addEventListener('click', () => goTo(step + 1));
+
+  const layout = () => {
+    canvas.classList.add('no-anim');
+    if (mode === 'tour') {
+      stage.style.width = '100%';
+      stage.style.height = `${Math.round(Math.min(data.height * fitScale(), Math.max(320, innerHeight * TOUR_HEIGHT)))}px`;
+      view(target(steps[step]));
+    } else {
+      const k = Math.max(MIN_SCALE, Math.min(1, fitScale()));
+      stage.style.width = `${data.width * k}px`;
+      stage.style.height = `${data.height * k}px`;
+      canvas.style.transform = `scale(${k})`;
+    }
+    requestAnimationFrame(() => canvas.classList.remove('no-anim'));
+  };
+  const explore = () => {
+    mode = 'explore';
+    frame.classList.replace('is-tour', 'is-explore');
+    clear();
+    layout();
+    close.focus();
+  };
+  const tour = () => {
+    mode = 'tour';
+    pinned = null;
+    frame.classList.replace('is-explore', 'is-tour');
+    scroller.scrollLeft = 0;
+    layout();
+    goTo(step);
+    opener.focus();
+  };
+  opener.addEventListener('click', explore);
+  close.addEventListener('click', tour);
+  frame.addEventListener('pointermove', (ev) => {
+    if (mode !== 'tour' || ev.target.closest('.fm-controls')) { tip.classList.remove('is-on'); return; }
+    const r = frame.getBoundingClientRect();
+    tip.style.transform = `translate(${ev.clientX - r.left + 14}px, ${ev.clientY - r.top + 18}px)`;
+    tip.classList.add('is-on');
+  });
+  frame.addEventListener('pointerleave', () => tip.classList.remove('is-on'));
+  frame.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape') return;
+    if (mode === 'explore' && pinned) { pinned = null; clear(); } else if (mode === 'explore') tour();
+  });
+  new ResizeObserver(layout).observe(scroller);
+  addEventListener('resize', layout);
+  setPaused(paused);
+  layout();
+  goTo(0);
+  raf = requestAnimationFrame(tick);
+  if (new URLSearchParams(location.search).get('map') === 'open') { host.scrollIntoView({ block: 'start' }); explore(); }
 }
 
 if (data && host) build();
