@@ -126,3 +126,11 @@ button.fm-group { cursor: pointer; }
 @media (max-width: 640px) { .fm-bar .fm-legend { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fm-canvas { transition: none; } }
 @media (max-width: 767px) { .fm-step { font-size: .8125rem; } }
+
+/* In the documentation article: keep prose spacing and list styles out of the map. */
+.ds-prose .flow-map { margin: 1.5rem 0 2.5rem; }
+.flow-map ul, .flow-map li, .flow-map p, .flow-map h3, .fm-frame ul, .fm-frame li, .fm-frame p, .fm-frame h3 { margin-top: 0; margin-bottom: 0; }
+.fm-frame ul { padding-left: 0; list-style: none; }
+.fm-frame li::marker { content: none; }
+.fm-card h3 { margin-bottom: .35rem; }
+.fm-flows { margin-top: .8rem !important; }
