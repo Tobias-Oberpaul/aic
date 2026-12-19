@@ -15,7 +15,7 @@
   <main id="main" class="docs-layout">
     <article class="docs">
       <h1>Schnellstart</h1>
-      <p class="intro">Du brauchst einen Companion (ein <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?sku=33691">Waveshare ESP32-S3-Touch-AMOLED-1.75C</a>) und einen Windows- oder macOS-Computer mit Node.js 24 LTS. Für Sprachbefehle melde dich in Codex Desktop an.</p>
+      <p class="intro">Du brauchst einen Companion, also ein ESP32-S3-Board mit Touch-Display (zum Beispiel das <a href="https://www.waveshare.com/esp32-s3-touch-amoled-1.75c.htm?sku=33691">Waveshare ESP32-S3-Touch-AMOLED-1.75C</a>), und einen Windows- oder macOS-Computer mit Node.js 24 LTS. Für Sprachbefehle nutzt du Codex Desktop oder Kiro.</p>
       <section id="flow-map" class="flow-map" aria-label="So verbindet sich der AI Companion"><p>Für die Verbindungskarte wird JavaScript benötigt.</p></section>
       <script type="application/json" id="flow-map-data">{
  "title": "So verbindet sich der AI Companion",
@@ -728,7 +728,7 @@
       <section id="sprechen">
         <h2>Sprachbefehl senden</h2>
         <ol>
-          <li>Schreibe eine Nachricht in den Codex-Desktop-Chat, den du nutzen willst. Gibt es mehrere Chats, kannst du in der App einen als Sprachziel wählen.</li>
+          <li>Schreibe eine Nachricht in den Chat von Codex Desktop oder Kiro, den du nutzen willst. Gibt es mehrere Chats, kannst du in der App einen als Sprachziel wählen.</li>
           <li>Warte, bis die App zeigt, dass der Chat verbunden ist.</li>
           <li>Halte die mittlere Taste, sprich deine Bitte und lass die Taste los. Im selben Chat siehst du deine Nachricht und die Antwort.</li>
         </ol>
@@ -744,7 +744,8 @@
           <div><dt>Codex Desktop · Windows</dt><dd>Sprachbefehle per USB an einen bestehenden Chat sind getestet.</dd></div>
           <div><dt>Live-Aktivität</dt><dd>Die Anzeige auf dem Gerät ist in Entwicklung. Probier den Zustand „Arbeitet“ auf der Startseite.</dd></div>
           <div><dt>Bluetooth</dt><dd>Der Kopplungsmodus ist verfügbar. Koppeln und Wiederverbinden von Anfang bis Ende werden noch getestet.</dd></div>
-          <div><dt>Kiro und Claude Code</dt><dd>Experimentelle Anbindungen. Die automatische Zustellung in die Chats ist in Entwicklung.</dd></div>
+          <div><dt>Kiro</dt><dd>Freigaben, Status und Sprachbefehle in den zuletzt genutzten Kiro-Chat funktionieren über die Hooks und die Erweiterung AI Companion Voice.</dd></div>
+          <div><dt>Claude Code</dt><dd>Experimentelle Anbindung. Die automatische Zustellung in den Chat ist in Entwicklung.</dd></div>
           <div><dt>macOS</dt><dd>Der gesamte Sprachablauf muss noch mit einem echten Gerät getestet werden.</dd></div>
         </dl>
       </section>
