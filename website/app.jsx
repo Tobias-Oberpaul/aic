@@ -22,6 +22,10 @@ export function App({base,current,content,mainClass,footer,scripts,sections=[]})
   // Imperative device and document helpers initialize only after React owns the page.
   for(const script of scripts)import(new URL(script,location.href).href).catch(error=>console.error('Page integration failed:',error));
  },[scripts]);
+ // Open-source notice: a permanent button at the bottom right on every page. The card is a
+ // native popover (click outside or Escape closes it, focus returns to the button).
+ const sources=[['App','aic-app','https://github.com/Tobias-Oberpaul/aic-app'],['Website','aic','https://github.com/Tobias-Oberpaul/aic'],['Design system','design-system','https://github.com/Tobias-Oberpaul/design-system']];
+ const credits=[['Speech recognition','whisper.cpp (MIT)','https://github.com/ggml-org/whisper.cpp'],['Firmware','ESP-IDF (Apache 2.0)','https://github.com/espressif/esp-idf'],['Display','LVGL (MIT)','https://github.com/lvgl/lvgl']];
  const links=[['Overview',base],['Documentation',base+'doku/'],['Setup',base+'download/']];
  return <><a className="skip" href="#main">Skip to content</a>
   <ProductHeader headerRef={header} overlay={documentation} className="top ds-website-header" navigationLabel="Main navigation" onThemeChange={setTheme}
@@ -33,5 +37,12 @@ export function App({base,current,content,mainClass,footer,scripts,sections=[]})
     <article ref={article} className="ds-prose"><div dangerouslySetInnerHTML={pageContent}/>{footer&&<footer className="ds-footer" dangerouslySetInnerHTML={{__html:footer}}/>}</article>
    </main>:<><main id="main" ref={article} className={mainClass||undefined} dangerouslySetInnerHTML={pageContent}/>{footer&&<footer className="ds-footer wrap" dangerouslySetInnerHTML={{__html:footer}}/>}</>}
   </>{controls}
+  <button type="button" className="oss-button" popoverTarget="open-source" aria-haspopup="dialog">Open Source</button>
+  <div id="open-source" className="oss-card" popover="auto" role="dialog" aria-labelledby="open-source-title">
+   <h2 id="open-source-title">Open Source</h2>
+   <dl>{sources.map(([label,name,href])=><div key={label}><dt>{label}</dt><dd><a href={href}>{name} on GitHub</a></dd></div>)}</dl>
+   <h3>Built with</h3>
+   <dl>{credits.map(([label,name,href])=><div key={label}><dt>{label}</dt><dd><a href={href}>{name}</a></dd></div>)}</dl>
+  </div>
  </>;
 }
