@@ -177,6 +177,10 @@ html { scroll-padding-top: calc(var(--site-header, 104px) + 16px); }
    projected point (display or case button) and animates the gesture named in its label. */
 .tap-hint { position: absolute; top: 0; left: 0; z-index: 2; display: grid; justify-items: start; gap: 8px; pointer-events: none; color: #fff; transition: opacity .25s ease-out; }
 .tap-hint.is-gone { opacity: 0; }
+/* while travelling: a lifted hand, the label fades so it does not drag across the model */
+.tap-hint.is-moving svg { transform: translateY(-3px); transition: transform .2s; }
+.tap-hint-label { transition: opacity .2s; }
+.tap-hint.is-moving .tap-hint-label { opacity: 0; }
 .tap-hint svg { position: relative; width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 3px #000c); }
 .tap-hint-ring { position: absolute; top: -10px; left: 6px; width: 30px; height: 30px; border: 2px solid #fffc; border-radius: 50%; opacity: 0; filter: drop-shadow(0 0 2px #0008); }
 .tap-hint-label { margin-left: -24px; padding: 4px 10px; border-radius: 999px; background: #000c; font: 500 12px/1.3 var(--ds-font-sans); white-space: nowrap; }
