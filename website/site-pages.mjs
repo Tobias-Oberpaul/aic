@@ -5,7 +5,7 @@
 export const LANGS = ['en', 'de'];
 export const PAGES = {
   home: { en: 'en/index.html', de: 'de/index.html', scripts: ['assets/preview-loader.js?v=6', 'assets/install-box.js?v=2'] },
-  docs: { en: 'en/docs/index.html', de: 'de/doku/index.html', scripts: ['assets/flow-map.js?v=11', 'assets/app-window.js?v=7'], reader: true },
+  docs: { en: 'en/docs/index.html', de: 'de/doku/index.html', scripts: ['assets/flow-map.js?v=12', 'assets/app-window.js?v=7'], reader: true },
   legal: { en: 'en/legal/index.html', de: 'de/impressum/index.html' },
   privacy: { en: 'en/privacy/index.html', de: 'de/datenschutz/index.html' },
 };

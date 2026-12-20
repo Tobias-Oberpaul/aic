@@ -157,6 +157,13 @@ function build() {
     // corner so it never covers what it explains (or the item's neighbours).
     const box = boxes.get(id)?.getBoundingClientRect(), area = frame.getBoundingClientRect();
     card.classList.toggle('is-left', !!box && box.left + box.width / 2 > area.left + area.width / 2);
+    // Narrow full screen: the card is a bottom sheet; scroll the item above it if it is covered.
+    if (withCard && mode === 'explore' && box && matchMedia('(max-width: 767px)').matches) {
+      requestAnimationFrame(() => {
+        const sheet = card.getBoundingClientRect(), b = boxes.get(id).getBoundingClientRect();
+        if (b.bottom > sheet.top - 12) scroller.scrollBy({ top: b.bottom - sheet.top + 24, behavior: 'smooth' });
+      });
+    }
   };
   const clear = () => {
     canvas.classList.remove('is-focused');
