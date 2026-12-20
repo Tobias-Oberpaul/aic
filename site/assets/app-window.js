@@ -1,3 +1,4 @@
+import { pointerTip } from './pointer-tip.js';
 // App demo in the documentation (#app), built like the connection map:
 // - Preview: the real app (site/app/, sample data) runs a tour through its pages and scrolls
 //   them by itself. It takes no input, so scrolling the page over it scrolls the page. Pause or
@@ -59,9 +60,9 @@ for (const frame of document.querySelectorAll('.app-window')) {
   const prev = control('', T.prev, 'prev'), next = control('', T.next, 'next');
   const label = el('p', { class: 'aw-step', 'aria-live': 'polite' });
   const opener = el('button', { type: 'button', class: 'aw-opener', 'aria-label': `${T.open} (${T.title})`, 'aria-haspopup': 'dialog' });
-  const tip = el('span', { class: 'aw-tip', 'aria-hidden': 'true' }, icon('expand'), el('span', { text: T.open }));
+  const tip = pointerTip('aw-tip', icon('expand'), el('span', { text: T.open }));
   const controls = el('div', { class: 'aw-controls' }, el('div', {}, play, label), el('div', {}, prev, next));
-  frame.append(opener, tip, controls);
+  frame.append(opener, controls);
 
   let step = 0, started = 0, elapsed = 0, paused = reduced(), visible = false;
   const doc = () => { try { return iframe.contentDocument; } catch { return null; } };
@@ -103,18 +104,18 @@ for (const frame of document.querySelectorAll('.app-window')) {
   prev.addEventListener('click', () => show(step - 1));
   next.addEventListener('click', () => show(step + 1));
   frame.addEventListener('pointermove', (ev) => {
-    if (ev.target.closest('.aw-controls')) { tip.classList.remove('is-on'); return; }
-    const r = frame.getBoundingClientRect();
-    tip.style.transform = `translate(${ev.clientX - r.left + 14}px, ${ev.clientY - r.top + 18}px)`;
-    tip.classList.add('is-on');
+    if (ev.target.closest('.aw-controls')) { tip.hide(); return; }
+    tip.move(ev);
   });
-  frame.addEventListener('pointerleave', () => tip.classList.remove('is-on'));
+  frame.addEventListener('pointerleave', () => tip.hide());
+  addEventListener('scroll', () => tip.hide(), { capture: true, passive: true });
   const resize = new ResizeObserver(() => fit(frame, iframe, false));
   resize.observe(frame);
 
   // ---- full screen ----
   let dialog = null;
   const open = () => {
+    tip.hide();
     if (!dialog) {
       const live = el('iframe', { title: T.title, lang: 'en' });
       const box = el('div', { class: 'aw-full-box' }, live);

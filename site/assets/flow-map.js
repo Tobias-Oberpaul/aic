@@ -1,3 +1,4 @@
+import { pointerTip } from './pointer-tip.js';
 // Map of what flows between the agents, the AI Companion app and the device, drawn inline in
 // #flow-map (documentation page) with the site's design tokens (light and dark theme) and the device colour.
 // Tour (default): a preview that zooms from one part to the next on a timer; pause and
@@ -199,13 +200,13 @@ function build() {
   const prev = button('fm-prev', data.previous, 'prev');
   const next = button('fm-next', data.next, 'next');
   const close = el('button', { type: 'button', class: 'fm-close ds-button ds-button--outline ds-button--size-sm' }, icon('close'), data.backToTour);
-  const tip = el('span', { class: 'fm-tip', 'aria-hidden': 'true', text: data.explore });
+  const tip = pointerTip('fm-tip', data.explore);
   const opener = el('button', { type: 'button', class: 'fm-opener', 'aria-label': data.explore });
   const controls = el('div', { class: 'fm-controls' }, el('div', { class: 'fm-controls-start' }, play, stepTitle), el('div', { class: 'fm-controls-end' }, prev, next));
   const scroller = el('div', { class: 'fm-scroller' }, el('div', { class: 'fm-stage' }, canvas));
   const bar = el('div', { class: 'fm-bar' }, el('p', { class: 'fm-bar-title', text: data.title }),
     el('ul', { class: 'fm-legend' }, ...data.legend.map((l) => el('li', { class: `fm-legend--${l.tone}`, text: l.label }))), close);
-  const frame = el('div', { class: 'fm-frame is-tour' }, bar, scroller, opener, tip, controls, card);
+  const frame = el('div', { class: 'fm-frame is-tour' }, bar, scroller, opener, controls, card);
   const legend = el('ul', { class: 'fm-legend' }, ...data.legend.map((l) => el('li', { class: `fm-legend--${l.tone}`, text: l.label })));
   host.replaceChildren(legend, frame);
   const stage = scroller.firstChild;
@@ -277,6 +278,7 @@ function build() {
   };
   const explore = () => {
     mode = 'explore';
+    tip.hide();
     frame.classList.replace('is-tour', 'is-explore');
     scroller.inert = false;
     scroller.removeAttribute('aria-hidden');
@@ -308,12 +310,12 @@ function build() {
   opener.addEventListener('click', explore);
   close.addEventListener('click', tour);
   frame.addEventListener('pointermove', (ev) => {
-    if (mode !== 'tour' || ev.target.closest('.fm-controls')) { tip.classList.remove('is-on'); return; }
+    if (mode !== 'tour' || ev.target.closest('.fm-controls')) { tip.hide(); return; }
     const r = frame.getBoundingClientRect();
-    tip.style.transform = `translate(${ev.clientX - r.left + 14}px, ${ev.clientY - r.top + 18}px)`;
-    tip.classList.add('is-on');
+    tip.move(ev);
   });
-  frame.addEventListener('pointerleave', () => tip.classList.remove('is-on'));
+  frame.addEventListener('pointerleave', () => tip.hide());
+  addEventListener('scroll', () => tip.hide(), { capture: true, passive: true });
   frame.addEventListener('keydown', (ev) => {
     if (mode === 'explore' && ev.key === 'Tab') {
       // keep focus in the full-screen map
