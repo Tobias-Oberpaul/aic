@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI Companion verbindet dich mit deinem Coding-Agenten. Du siehst, wenn Codex oder Kiro fertig ist, und sprichst deine nächste Aufgabe in denselben Chat.">
+  <meta name="description" content="AI Companion verbindet dich mit deinem Coding-Agenten. Du siehst, wenn dein AI-Agent fertig ist oder eine Freigabe braucht, und sprichst deine nächste Aufgabe in denselben Chat.">
   <title>AI Companion</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="{{root}}assets/favicon.svg">
   <link rel="stylesheet" href="{{root}}assets/site.css?v=16">
@@ -14,7 +14,7 @@
       <div class="hero-copy ds-hero-copy">
         <p class="ds-eyebrow">AI Companion</p>
         <h1 id="headline">Deine Verbindung zu deinem Agenten.</h1>
-        <p class="intro">Dein Companion zeigt dir, wenn Codex oder Kiro eine Aufgabe erledigt hat. Halte die Taste gedrückt und sprich deine nächste Bitte. Sie landet im selben Chat, den du am Computer nutzt.</p>
+        <p class="intro">Dein Companion zeigt dir, wenn dein AI-Agent eine Aufgabe erledigt hat. Halte die Taste gedrückt und sprich deine nächste Bitte. Sie landet im selben Chat, den du am Computer nutzt.</p>
         <div class="install-box" data-copy-prompt="Prompt kopieren" data-copy-commands="Befehle kopieren" data-copied="Kopiert">
           <div class="install-box-bar">
             <div class="install-mode" role="radiogroup" aria-label="Installieren">
@@ -26,14 +26,14 @@
             <button type="button" class="ds-button ds-button--ghost ds-button--size-icon install-copy" aria-label="Prompt kopieren" title="Prompt kopieren"><svg class="ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16V4a2 2 0 0 1 2-2h12"/></svg><svg class="ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
             <span class="sr-only" role="status" aria-live="polite"></span>
           </div>
-          <p class="install-note">Funktioniert mit Codex, Kiro und anderen Coding-Agenten.  <a href="{{root}}de/doku/">Dokumentation lesen</a></p>
+          <p class="install-note">Funktioniert mit Codex, Kiro und anderen Coding-Agenten. <a href="{{root}}de/doku/">Dokumentation lesen</a></p>
           <template data-install="prompt">{{installPrompt}}</template>
           <template data-install="commands">{{installCommands}}</template>
         </div>
-        <ol class="flow-grid ds-principles" aria-label="So funktioniert es">
-          <li><h2>Verbinden</h2><p>Öffne die App und verbinde deinen Companion per Bluetooth oder USB.</p></li>
-          <li><h2>Benachrichtigt werden</h2><p>Dein Companion zeigt, wenn die Antwort bereit ist.</p></li>
-          <li><h2>Aufgabe geben</h2><p>Taste halten und sprechen. Whisper schreibt es auf deinem Computer mit.</p></li>
+        <ol class="flow-grid ds-principles" aria-label="Was der Companion macht">
+          <li><h2>Zeigt, was dein Agent tut</h2><p>Ein kleines Display auf deinem Schreibtisch zeigt, ob dein AI-Agent arbeitet, fertig ist oder auf dich wartet.</p></li>
+          <li><h2>Fragt vor riskanten Schritten</h2><p>Befehle wie git push erscheinen auf dem Display. Nach rechts wischen erlaubt, nach links lehnt ab.</p></li>
+          <li><h2>Hört zu, wenn du die Taste hältst</h2><p>Sprich deine nächste Bitte. Sie wird auf deinem Computer mitgeschrieben und landet im selben Chat.</p></li>
         </ol>
       </div>
       <figure class="demo" aria-label="Interaktive Vorschau des Companion">
